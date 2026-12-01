@@ -1,0 +1,2803 @@
+{
+	"ModuleCore": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "ModuleCore",
+						"UUID": "00000000-0000-4000-8000-380098199627"
+					}
+				}
+			]
+		},
+		{
+			"step": "setLabel",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-380098199627",
+					"command": "SET_LABEL",
+					"data": {
+						"label": "core label"
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-380098199627",
+					"command": "SET_STATE",
+					"data": {
+						"label": "core label"
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-380098199627"
+					}
+				}
+			]
+		}
+	],
+	"ScalarModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "ScalarModule",
+						"UUID": "00000000-0000-4000-8000-310603367832"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateValue",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-310603367832",
+					"command": "UPDATE_VALUE",
+					"data": {
+						"value": 3.5
+					}
+				}
+			]
+		},
+		{
+			"step": "setLabel",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-310603367832",
+					"command": "SET_LABEL",
+					"data": {
+						"label": "scalar label"
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-310603367832",
+					"command": "SET_STATE",
+					"data": {
+						"value": 3.5
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-310603367832"
+					}
+				}
+			]
+		}
+	],
+	"Vector3Module": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "Vector3Module",
+						"UUID": "00000000-0000-4000-8000-623849807292"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateVector",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-623849807292",
+					"command": "UPDATE_VECTOR",
+					"data": {
+						"vector": [
+							1,
+							2,
+							3
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-623849807292",
+					"command": "SET_STATE",
+					"data": {
+						"vector": [
+							1,
+							2,
+							3
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-623849807292"
+					}
+				}
+			]
+		}
+	],
+	"TextModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "TextModule",
+						"UUID": "00000000-0000-4000-8000-477030448665"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateText",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-477030448665",
+					"command": "UPDATE_TEXT",
+					"data": {
+						"text": "hello"
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-477030448665",
+					"command": "SET_STATE",
+					"data": {
+						"text": "hello"
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-477030448665"
+					}
+				}
+			]
+		}
+	],
+	"TriggerModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "TriggerModule",
+						"UUID": "00000000-0000-4000-8000-185680215588"
+					}
+				}
+			]
+		},
+		{
+			"step": "trigger",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-185680215588",
+					"command": "TRIGGER",
+					"data": {}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-185680215588",
+					"command": "SET_STATE",
+					"data": {
+						"label": "TriggerModule"
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-185680215588"
+					}
+				}
+			]
+		}
+	],
+	"SwitchModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "SwitchModule",
+						"UUID": "00000000-0000-4000-8000-262598760160"
+					}
+				}
+			]
+		},
+		{
+			"step": "toggle",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-262598760160",
+					"command": "TOGGLE",
+					"data": {
+						"value": true
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-262598760160",
+					"command": "SET_STATE",
+					"data": {
+						"value": true
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-262598760160"
+					}
+				}
+			]
+		}
+	],
+	"TransformModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "TransformModule",
+						"UUID": "00000000-0000-4000-8000-942573917400"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateTransform",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-942573917400",
+					"command": "UPDATE_TRANSFORM",
+					"data": {
+						"transform": {
+							"translation": [
+								1,
+								2,
+								3
+							],
+							"rotation": [
+								0,
+								0,
+								0.5,
+								0.5
+							],
+							"scale": [
+								2,
+								2,
+								2
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-942573917400",
+					"command": "SET_STATE",
+					"data": {
+						"label": "TransformModule",
+						"transform": {
+							"translation": [
+								1,
+								2,
+								3
+							],
+							"rotation": [
+								0,
+								0,
+								0.5,
+								0.5
+							],
+							"scale": [
+								2,
+								2,
+								2
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-942573917400"
+					}
+				}
+			]
+		}
+	],
+	"CameraModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "CameraModule",
+						"UUID": "00000000-0000-4000-8000-181542472209"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateTransform",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-181542472209",
+					"command": "UPDATE_TRANSFORM",
+					"data": {
+						"transform": {
+							"translation": [
+								0,
+								1,
+								5
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "updateCamera",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-181542472209",
+					"command": "UPDATE_CAMERA",
+					"data": {
+						"camera": {
+							"fov": 60,
+							"aspect": 1.5,
+							"near": 0.5,
+							"far": 100
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-181542472209",
+					"command": "SET_STATE",
+					"data": {
+						"label": "CameraModule",
+						"transform": {
+							"translation": [
+								0,
+								1,
+								5
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"camera": {
+							"fov": 60,
+							"aspect": 1.5,
+							"near": 0.5,
+							"far": 100
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-181542472209"
+					}
+				}
+			]
+		}
+	],
+	"TextLogModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "TextLogModule",
+						"UUID": "00000000-0000-4000-8000-362725343235"
+					}
+				}
+			]
+		},
+		{
+			"step": "addText first",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-362725343235",
+					"command": "ADD_TEXT",
+					"data": {
+						"textLog": {
+							"UUID": "<uuid:0>",
+							"text": "first",
+							"id": "<uuid:1>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "addText second",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-362725343235",
+					"command": "ADD_TEXT",
+					"data": {
+						"textLog": {
+							"UUID": "<uuid:2>",
+							"text": "second",
+							"id": "<uuid:1>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "updateText",
+			"knownBug": "old code threw ReferenceError (undeclared id) and sent nothing",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-362725343235",
+					"command": "UPDATE_TEXT",
+					"data": {
+						"textLog": {
+							"UUID": "<uuid:0>",
+							"text": "first edited",
+							"id": "<uuid:1>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "removeText",
+			"knownBug": "old code sent command undefined (commands.remove)",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-362725343235",
+					"command": "REMOVE_TEXT",
+					"data": {
+						"textLog": {
+							"UUID": "<uuid:2>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "addText third",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-362725343235",
+					"command": "ADD_TEXT",
+					"data": {
+						"textLog": {
+							"UUID": "<uuid:3>",
+							"text": "third",
+							"id": "<uuid:1>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"knownBug": "old code kept removed entries (null) and lost the update",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-362725343235",
+					"command": "SET_STATE",
+					"data": {
+						"textLogs": [
+							{
+								"UUID": "<uuid:0>",
+								"text": "first edited",
+								"id": "<uuid:1>"
+							},
+							{
+								"UUID": "<uuid:3>",
+								"text": "third",
+								"id": "<uuid:1>"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-362725343235"
+					}
+				}
+			]
+		}
+	],
+	"TextLogModule clear": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "TextLogModule",
+						"UUID": "00000000-0000-4000-8000-314061827056"
+					}
+				}
+			]
+		},
+		{
+			"step": "addText",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-314061827056",
+					"command": "ADD_TEXT",
+					"data": {
+						"textLog": {
+							"UUID": "<uuid:0>",
+							"text": "cleared",
+							"id": "<uuid:1>"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "clear",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-314061827056",
+					"command": "CLEAR",
+					"data": {}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-314061827056",
+					"command": "SET_STATE",
+					"data": {
+						"textLogs": []
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-314061827056"
+					}
+				}
+			]
+		}
+	],
+	"LineModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "LineModule",
+						"UUID": "00000000-0000-4000-8000-083178616736"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateLine",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-083178616736",
+					"command": "UPDATE_LINE",
+					"data": {
+						"line": {
+							"origin": [
+								1,
+								2,
+								3
+							],
+							"end": [
+								4,
+								5,
+								6
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-083178616736",
+					"command": "SET_STATE",
+					"data": {
+						"line": {
+							"origin": [
+								1,
+								2,
+								3
+							],
+							"end": [
+								4,
+								5,
+								6
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-083178616736"
+					}
+				}
+			]
+		}
+	],
+	"AmbientLightModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "AmbientLightModule",
+						"UUID": "00000000-0000-4000-8000-766365811082"
+					}
+				}
+			]
+		},
+		{
+			"step": "setColor",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-766365811082",
+					"command": "SET_COLOR",
+					"data": {
+						"color": [
+							0.5,
+							0.25,
+							1
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "setIntensity",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-766365811082",
+					"command": "SET_INTENSITY",
+					"data": {
+						"intensity": 2
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-766365811082",
+					"command": "SET_STATE",
+					"data": {
+						"label": "AmbientLightModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"color": [
+							0.5,
+							0.25,
+							1
+						],
+						"intensity": 2
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-766365811082",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-766365811082"
+					}
+				}
+			]
+		}
+	],
+	"PointLightModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "PointLightModule",
+						"UUID": "00000000-0000-4000-8000-576205470610"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateTransform",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-576205470610",
+					"command": "UPDATE_TRANSFORM",
+					"data": {
+						"transform": {
+							"translation": [
+								1,
+								1,
+								1
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "setColor",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-576205470610",
+					"command": "SET_COLOR",
+					"data": {
+						"color": [
+							1,
+							0.5,
+							0
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "setIntensity",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-576205470610",
+					"command": "SET_INTENSITY",
+					"data": {
+						"intensity": 3
+					}
+				}
+			]
+		},
+		{
+			"step": "setDistance",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-576205470610",
+					"command": "SET_DISTANCE",
+					"data": {
+						"distance": 10
+					}
+				}
+			]
+		},
+		{
+			"step": "setDecay",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-576205470610",
+					"command": "SET_DECAY",
+					"data": {
+						"decay": 1
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-576205470610",
+					"command": "SET_STATE",
+					"data": {
+						"label": "PointLightModule",
+						"transform": {
+							"translation": [
+								1,
+								1,
+								1
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"color": [
+							1,
+							0.5,
+							0
+						],
+						"intensity": 3,
+						"distance": 10,
+						"decay": 1
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-576205470610",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-576205470610"
+					}
+				}
+			]
+		}
+	],
+	"SpotLightModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "SpotLightModule",
+						"UUID": "00000000-0000-4000-8000-684937953440"
+					}
+				}
+			]
+		},
+		{
+			"step": "setDistance",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-684937953440",
+					"command": "SET_DISTANCE",
+					"data": {
+						"distance": 20
+					}
+				}
+			]
+		},
+		{
+			"step": "setPenumbra",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-684937953440",
+					"command": "SET_PENUMBRA",
+					"data": {
+						"penumbra": 0.5
+					}
+				}
+			]
+		},
+		{
+			"step": "setAngle",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-684937953440",
+					"command": "SET_ANGLE",
+					"data": {
+						"angle": 0.25
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-684937953440",
+					"command": "SET_STATE",
+					"data": {
+						"label": "SpotLightModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"color": [
+							1,
+							1,
+							1
+						],
+						"intensity": 1,
+						"distance": 20,
+						"decay": 2,
+						"angle": 0.25,
+						"penumbra": 0.5
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-684937953440",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-684937953440"
+					}
+				}
+			]
+		}
+	],
+	"DirectionalLightModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "DirectionalLightModule",
+						"UUID": "00000000-0000-4000-8000-314911427832"
+					}
+				}
+			]
+		},
+		{
+			"step": "setTarget",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-314911427832",
+					"command": "SET_TARGET",
+					"data": {
+						"target": [
+							1,
+							0,
+							0
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "setIntensity",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-314911427832",
+					"command": "SET_INTENSITY",
+					"data": {
+						"intensity": 0.5
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-314911427832",
+					"command": "SET_STATE",
+					"data": {
+						"label": "DirectionalLightModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"color": [
+							1,
+							1,
+							1
+						],
+						"intensity": 0.5,
+						"target": [
+							1,
+							0,
+							0
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-314911427832",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-314911427832"
+					}
+				}
+			]
+		}
+	],
+	"ObjectModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "ObjectModule",
+						"UUID": "00000000-0000-4000-8000-817893187243"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateTransform",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-817893187243",
+					"command": "UPDATE_TRANSFORM",
+					"data": {
+						"transform": {
+							"translation": [
+								0,
+								2,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "addChildren",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-817893187243",
+					"command": "ADD_CHILDREN",
+					"data": {
+						"children": [
+							"00000000-0000-4000-8000-000000000900"
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "removeChildren",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-817893187243",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": [
+							"00000000-0000-4000-8000-000000000900"
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "addChildren again",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-817893187243",
+					"command": "ADD_CHILDREN",
+					"data": {
+						"children": [
+							"00000000-0000-4000-8000-000000000900"
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-817893187243",
+					"command": "SET_STATE",
+					"data": {
+						"label": "ObjectModule",
+						"transform": {
+							"translation": [
+								0,
+								2,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [
+							"00000000-0000-4000-8000-000000000900"
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-817893187243",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": [
+							"00000000-0000-4000-8000-000000000900"
+						]
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-817893187243"
+					}
+				}
+			]
+		}
+	],
+	"OPrimitiveModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "OPrimitiveModule",
+						"UUID": "00000000-0000-4000-8000-440433739236"
+					}
+				}
+			]
+		},
+		{
+			"step": "setPrimitive",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-440433739236",
+					"command": "SET_PRIMITIVE",
+					"data": {
+						"primitive": "Cube"
+					}
+				}
+			]
+		},
+		{
+			"step": "setColor",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-440433739236",
+					"command": "SET_COLOR",
+					"data": {
+						"color": [
+							1,
+							0,
+							0,
+							1
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-440433739236",
+					"command": "SET_STATE",
+					"data": {
+						"label": "OPrimitiveModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"primitive": "Cube",
+						"color": [
+							1,
+							0,
+							0,
+							1
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-440433739236",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-440433739236"
+					}
+				}
+			]
+		}
+	],
+	"MeshModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "MeshModule",
+						"UUID": "00000000-0000-4000-8000-251462209241"
+					}
+				}
+			]
+		},
+		{
+			"step": "setData",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-251462209241",
+					"command": "SET_DATA",
+					"data": {
+						"data": {
+							"positions": [
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								1,
+								0
+							],
+							"indices": [
+								0,
+								1,
+								2
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-251462209241",
+					"command": "SET_STATE",
+					"data": {
+						"label": "MeshModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"data": {
+							"positions": [
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								1,
+								0
+							],
+							"indices": [
+								0,
+								1,
+								2
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-251462209241",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-251462209241"
+					}
+				}
+			]
+		}
+	],
+	"DisplaysModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "DisplaysModule",
+						"UUID": "00000000-0000-4000-8000-378312291805"
+					}
+				}
+			]
+		},
+		{
+			"step": "addDisplay",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "ADD_DISPLAY",
+					"data": {
+						"display": {
+							"label": "display",
+							"UUID": "00000000-0000-4000-8000-000000000901",
+							"corners": [
+								[
+									0,
+									0,
+									0
+								],
+								[
+									1,
+									0,
+									0
+								],
+								[
+									0,
+									1,
+									0
+								],
+								[
+									1,
+									1,
+									0
+								]
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "setMatrices",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "SET_MATRICES",
+					"data": {
+						"matrices": {
+							"UUID": "00000000-0000-4000-8000-000000000901",
+							"view": [
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								1,
+								2,
+								3,
+								1
+							],
+							"projection": [
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								1,
+								2,
+								3,
+								1
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "SET_STATE",
+					"data": {
+						"label": "DisplaysModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"displays": [
+							{
+								"label": "display",
+								"UUID": "00000000-0000-4000-8000-000000000901",
+								"corners": [
+									[
+										0,
+										0,
+										0
+									],
+									[
+										1,
+										0,
+										0
+									],
+									[
+										0,
+										1,
+										0
+									],
+									[
+										1,
+										1,
+										0
+									]
+								],
+								"matrices": {
+									"view": [
+										1,
+										0,
+										0,
+										0,
+										0,
+										1,
+										0,
+										0,
+										0,
+										0,
+										1,
+										0,
+										1,
+										2,
+										3,
+										1
+									],
+									"projection": [
+										1,
+										0,
+										0,
+										0,
+										0,
+										1,
+										0,
+										0,
+										0,
+										0,
+										1,
+										0,
+										1,
+										2,
+										3,
+										1
+									]
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-378312291805"
+					}
+				}
+			]
+		}
+	],
+	"ImageModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "ImageModule",
+						"UUID": "00000000-0000-4000-8000-439942919047"
+					}
+				}
+			]
+		},
+		{
+			"step": "setImage",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-439942919047",
+					"command": "SET_IMAGE",
+					"data": {
+						"image": "data:image/png;base64,AAAA"
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-439942919047",
+					"command": "SET_STATE",
+					"data": {
+						"label": "ImageModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"image": "data:image/png;base64,AAAA"
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-439942919047"
+					}
+				}
+			]
+		}
+	],
+	"Image360Module": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "Image360Module",
+						"UUID": "00000000-0000-4000-8000-548822850590"
+					}
+				}
+			]
+		},
+		{
+			"step": "setImage",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-548822850590",
+					"command": "SET_IMAGE",
+					"data": {
+						"image": "data:image/png;base64,BBBB"
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-548822850590",
+					"command": "SET_STATE",
+					"data": {
+						"label": "Image360Module",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"image": "data:image/png;base64,BBBB"
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-548822850590"
+					}
+				}
+			]
+		}
+	],
+	"FileModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "FileModule",
+						"UUID": "00000000-0000-4000-8000-390420424488"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateFile",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-390420424488",
+					"command": "UPDATE_FILE",
+					"data": {
+						"file": {
+							"name": "a.txt",
+							"type": "text/plain",
+							"data": "abc"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-390420424488",
+					"command": "SET_STATE",
+					"data": {
+						"file": {
+							"name": "a.txt",
+							"type": "text/plain",
+							"data": "abc"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-390420424488"
+					}
+				}
+			]
+		}
+	],
+	"PointsModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "PointsModule",
+						"UUID": "00000000-0000-4000-8000-165744454991"
+					}
+				}
+			]
+		},
+		{
+			"step": "addPoints",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-165744454991",
+					"command": "ADD_POINTS",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000910",
+								"position": [
+									1,
+									2,
+									3
+								]
+							},
+							{
+								"UUID": "00000000-0000-4000-8000-000000000911",
+								"position": [
+									4,
+									5,
+									6
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "updatePoints",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-165744454991",
+					"command": "UPDATE_POINTS",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000910",
+								"position": [
+									7,
+									8,
+									9
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "removePoints",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-165744454991",
+					"command": "REMOVE_POINTS",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000911"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-165744454991",
+					"command": "SET_STATE",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000910",
+								"position": [
+									7,
+									8,
+									9
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-165744454991"
+					}
+				}
+			]
+		}
+	],
+	"PointsModule clear": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "PointsModule",
+						"UUID": "00000000-0000-4000-8000-910862200892"
+					}
+				}
+			]
+		},
+		{
+			"step": "addPoints",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-910862200892",
+					"command": "ADD_POINTS",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000912",
+								"position": [
+									1,
+									2,
+									3
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "clear",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-910862200892",
+					"command": "CLEAR",
+					"data": {}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-910862200892",
+					"command": "SET_STATE",
+					"data": {
+						"points": []
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-910862200892"
+					}
+				}
+			]
+		}
+	],
+	"BezierCurveModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "BezierCurveModule",
+						"UUID": "00000000-0000-4000-8000-337441000380"
+					}
+				}
+			]
+		},
+		{
+			"step": "addPoints",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-337441000380",
+					"command": "ADD_POINTS",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000920",
+								"position": [
+									0,
+									0,
+									0
+								]
+							},
+							{
+								"UUID": "00000000-0000-4000-8000-000000000921",
+								"position": [
+									1,
+									1,
+									0
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-337441000380",
+					"command": "SET_STATE",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000920",
+								"position": [
+									0,
+									0,
+									0
+								]
+							},
+							{
+								"UUID": "00000000-0000-4000-8000-000000000921",
+								"position": [
+									1,
+									1,
+									0
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-337441000380"
+					}
+				}
+			]
+		}
+	],
+	"BezierPatchModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "BezierPatchModule",
+						"UUID": "00000000-0000-4000-8000-898433455189"
+					}
+				}
+			]
+		},
+		{
+			"step": "addPoints",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-898433455189",
+					"command": "ADD_POINTS",
+					"data": {
+						"points": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000930",
+								"position": [
+									0,
+									0,
+									0
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-898433455189",
+					"command": "SET_STATE",
+					"data": {
+						"points": [
+							{
+								"UUID": 0,
+								"position": [
+									-1.5,
+									-1.5,
+									0
+								]
+							},
+							{
+								"UUID": 1,
+								"position": [
+									-0.5,
+									-1.5,
+									0
+								]
+							},
+							{
+								"UUID": 2,
+								"position": [
+									0.5,
+									-1.5,
+									0
+								]
+							},
+							{
+								"UUID": 3,
+								"position": [
+									1.5,
+									-1.5,
+									0
+								]
+							},
+							{
+								"UUID": 4,
+								"position": [
+									-1.5,
+									-0.5,
+									0
+								]
+							},
+							{
+								"UUID": 5,
+								"position": [
+									-0.5,
+									-0.5,
+									0
+								]
+							},
+							{
+								"UUID": 6,
+								"position": [
+									0.5,
+									-0.5,
+									0
+								]
+							},
+							{
+								"UUID": 7,
+								"position": [
+									1.5,
+									-0.5,
+									0
+								]
+							},
+							{
+								"UUID": 8,
+								"position": [
+									-1.5,
+									0.5,
+									0
+								]
+							},
+							{
+								"UUID": 9,
+								"position": [
+									-0.5,
+									0.5,
+									0
+								]
+							},
+							{
+								"UUID": 10,
+								"position": [
+									0.5,
+									0.5,
+									0
+								]
+							},
+							{
+								"UUID": 11,
+								"position": [
+									1.5,
+									0.5,
+									0
+								]
+							},
+							{
+								"UUID": 12,
+								"position": [
+									-1.5,
+									1.5,
+									0
+								]
+							},
+							{
+								"UUID": 13,
+								"position": [
+									-0.5,
+									1.5,
+									0
+								]
+							},
+							{
+								"UUID": 14,
+								"position": [
+									0.5,
+									1.5,
+									0
+								]
+							},
+							{
+								"UUID": 15,
+								"position": [
+									1.5,
+									1.5,
+									0
+								]
+							},
+							{
+								"UUID": "00000000-0000-4000-8000-000000000930",
+								"position": [
+									0,
+									0,
+									0
+								]
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-898433455189"
+					}
+				}
+			]
+		}
+	],
+	"PrimitiveModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "PrimitiveModule",
+						"UUID": "00000000-0000-4000-8000-710245273107"
+					}
+				}
+			]
+		},
+		{
+			"step": "updatePrimitive",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-710245273107",
+					"command": "UPDATE_PRIMITIVE",
+					"data": {
+						"primitive": "Cube"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateColor",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-710245273107",
+					"command": "UPDATE_COLOR",
+					"data": {
+						"color": [
+							0,
+							1,
+							0,
+							1
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-710245273107",
+					"command": "SET_STATE",
+					"data": {
+						"label": "PrimitiveModule",
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"primitive": "Cube",
+						"color": [
+							0,
+							1,
+							0,
+							1
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-710245273107"
+					}
+				}
+			]
+		}
+	],
+	"SkeletonModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "SkeletonModule",
+						"UUID": "00000000-0000-4000-8000-065878366521"
+					}
+				}
+			]
+		},
+		{
+			"step": "setBones",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-065878366521",
+					"command": "SET_BONES",
+					"data": {
+						"bones": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000940",
+								"parent": "00000000-0000-0000-0000-000000000000"
+							},
+							{
+								"UUID": "00000000-0000-4000-8000-000000000941",
+								"parent": "00000000-0000-4000-8000-000000000940"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "setTransforms",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-065878366521",
+					"command": "SET_TRANSFORMS",
+					"data": {
+						"boneTransforms": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000941",
+								"transform": {
+									"translation": [
+										1,
+										0,
+										0
+									],
+									"rotation": [
+										0,
+										0,
+										0,
+										1
+									],
+									"scale": [
+										1,
+										1,
+										1
+									]
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-065878366521",
+					"command": "SET_STATE",
+					"data": {
+						"label": "SkeletonModule",
+						"bones": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000940",
+								"parent": "00000000-0000-0000-0000-000000000000"
+							},
+							{
+								"UUID": "00000000-0000-4000-8000-000000000941",
+								"parent": "00000000-0000-4000-8000-000000000940"
+							}
+						],
+						"boneTransforms": [
+							{
+								"UUID": "00000000-0000-4000-8000-000000000940",
+								"transform": {
+									"translation": [
+										0,
+										0,
+										0
+									],
+									"rotation": [
+										0,
+										0,
+										0,
+										1
+									],
+									"scale": [
+										1,
+										1,
+										1
+									]
+								}
+							},
+							{
+								"UUID": "00000000-0000-4000-8000-000000000941",
+								"transform": {
+									"translation": [
+										1,
+										0,
+										0
+									],
+									"rotation": [
+										0,
+										0,
+										0,
+										1
+									],
+									"scale": [
+										1,
+										1,
+										1
+									]
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-065878366521"
+					}
+				}
+			]
+		}
+	],
+	"GLTFModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "GLTFModule",
+						"UUID": "00000000-0000-4000-8000-408387146595"
+					}
+				}
+			]
+		},
+		{
+			"step": "setNodesMap",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-408387146595",
+					"command": "SET_NODES_MAP",
+					"data": {
+						"nodesMap": [
+							{
+								"nodeId": 0,
+								"nodeUUID": "00000000-0000-4000-8000-000000000950"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"step": "setLock",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-408387146595",
+					"command": "LOCK",
+					"data": {
+						"lock": true
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-408387146595",
+					"command": "SET_STATE",
+					"data": {
+						"file": {},
+						"nodesMap": [
+							{
+								"nodeId": 0,
+								"nodeUUID": "00000000-0000-4000-8000-000000000950"
+							}
+						],
+						"nodes": [],
+						"lock": true
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-408387146595"
+					}
+				}
+			]
+		}
+	]
+}

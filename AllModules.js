@@ -1,0 +1,29 @@
+/// Registers every module type of SyncModules ( ModuleTypes.register runs on import ).
+/// To be replaced by SyncModules/index.js once it exists.
+export { default as AmbientLightModule } from "./SyncModules/AmbientLightModule.js";
+export { default as BezierCurveModule } from "./SyncModules/BezierCurveModule.js";
+export { default as BezierPatchModule } from "./SyncModules/BezierPatchModule.js";
+export { default as CameraModule } from "./SyncModules/CameraModule.js";
+export { default as DirectionalLightModule } from "./SyncModules/DirectionalLightModule.js";
+export { default as DisplaysModule } from "./SyncModules/DisplaysModule.js";
+export { default as FileModule } from "./SyncModules/FileModule.js";
+export { default as GLTFModule } from "./SyncModules/GLTFModule.js";
+export { default as Image360Module } from "./SyncModules/Image360Module.js";
+export { default as ImageModule } from "./SyncModules/ImageModule.js";
+export { default as LightModule } from "./SyncModules/LightModule.js";
+export { default as LineModule } from "./SyncModules/LineModule.js";
+export { default as MeshModule } from "./SyncModules/MeshModule.js";
+export { default as OPrimitiveModule } from "./SyncModules/OPrimitiveModule.js";
+export { default as ObjectModule } from "./SyncModules/ObjectModule.js";
+export { default as PointLightModule } from "./SyncModules/PointLightModule.js";
+export { default as PointsModule } from "./SyncModules/PointsModule.js";
+export { default as PrimitiveModule } from "./SyncModules/PrimitiveModule.js";
+export { default as ScalarModule } from "./SyncModules/ScalarModule.js";
+export { default as SkeletonModule } from "./SyncModules/SkeletonModule.js";
+export { default as SpotLightModule } from "./SyncModules/SpotLightModule.js";
+export { default as SwitchModule } from "./SyncModules/SwitchModule.js";
+export { default as TextLogModule } from "./SyncModules/TextLogModule.js";
+export { default as TextModule } from "./SyncModules/TextModule.js";
+export { default as TransformModule } from "./SyncModules/TransformModule.js";
+export { default as TriggerModule } from "./SyncModules/TriggerModule.js";
+export { default as Vector3Module } from "./SyncModules/Vector3Module.js";

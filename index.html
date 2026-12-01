@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SyncModules Tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+	<h1>SyncModules Tests</h1>
+	<form id="controls">
+		<label>Mode
+			<select id="mode">
+				<option value="memory">memory</option>
+				<option value="live">live server</option>
+			</select>
+		</label>
+		<label>Server <input id="url" value="ws://localhost:3000" size="22"></label>
+		<label>Filter <input id="filter" placeholder="e.g. Switch" size="16"></label>
+		<label><input id="failures" type="checkbox"> failures only</label>
+		<button id="run" type="submit">Run</button>
+		<button id="record" type="button" title="Record wire fixtures from the current SyncModules">Record fixtures</button>
+	</form>
+	<div id="summary"></div>
+</header>
+<main>
+	<ol id="results"></ol>
+	<section id="fixtures" hidden>
+		<p>Recorded fixtures. Save as <code>tests/fixtures/wire.json</code> only when recording the reference version.</p>
+		<button id="download" type="button">Download wire.json</button>
+		<textarea id="fixtures-output" readonly></textarea>
+	</section>
+</main>
+<script src="main.js" type="module"></script>
+</body>
+</html>
