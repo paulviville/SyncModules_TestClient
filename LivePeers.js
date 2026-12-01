@@ -60,7 +60,15 @@ class LivePeer extends Peer {
 	 * @param {Object} payload
 	 */
 	send ( scope, payload ) {
-		this.#socket?.send( JSON.stringify( { scope, senderUUID: this.#UUID, payload } ) );
+		this.sendRaw( JSON.stringify( { scope, senderUUID: this.#UUID, payload } ) );
+	}
+
+	/**
+	 * Sends a message as is ( server robustness tests ).
+	 * @param {string} text
+	 */
+	sendRaw ( text ) {
+		this.#socket?.send( text );
 	}
 
 	/**
@@ -150,6 +158,11 @@ export default class LivePeers {
 		return network;
 	}
 
+	/** @returns {string} server instance of this network */
+	get instanceUUID ( ) {
+		return this.#instanceUUID;
+	}
+
 	/** @returns {Peer[]} */
 	get peers ( ) {
 		return [ ...this.#peers ];
@@ -230,20 +243,16 @@ export default class LivePeers {
 	}
 
 	/**
-	 * Leaves the instance and disconnects every peer.
-	 * The instance itself is NOT removed: with the current server, INSTANCE_REMOVE while a user is
-	 * still joined crashes it later ( InstancesRegistry.leaveInstance on an undefined instance ),
-	 * and leave messages from different sockets have no ordering guarantee.
-	 * Test instances stay empty on the server until it restarts.
+	 * Removes the instance ( its users leave it ) and disconnects every peer.
+	 * Needs a server handling INSTANCE_REMOVE with joined users ( SyncModules_Server refactor ):
+	 * older servers crash later on the next message of a removed user.
 	 */
 	close ( ) {
 		const peers = [ ...this.#peers ];
-		for ( const peer of peers ) {
-			peer.send( SCOPES.SYSTEM, {
-				command: INSTANCE_COMMANDS.INSTANCE_LEAVE,
-				data: { instanceUUID: this.#instanceUUID, userUUID: peer.UUID },
-			} );
-		}
+		peers[ 0 ]?.send( SCOPES.SYSTEM, {
+			command: INSTANCE_COMMANDS.INSTANCE_REMOVE,
+			data: { instanceUUID: this.#instanceUUID },
+		} );
 		/// let the server process before closing the sockets
 		setTimeout( ( ) => peers.forEach( peer => peer.close( ) ), 50 );
 	}

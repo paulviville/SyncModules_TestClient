@@ -1,5 +1,5 @@
 import ModulesRegistry from "./SyncModules/Core/ModulesRegistry.js";
-import "./AllModules.js";
+import "./SyncModules/index.js";
 
 /**
  * Wire-format scenarios: for each module type, a fixed list of local changes made with sync = true.

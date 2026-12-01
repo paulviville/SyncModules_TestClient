@@ -1879,13 +1879,21 @@
 			"step": "remove",
 			"payloads": [
 				{
+					"moduleUUID": "00000000-0000-4000-8000-439942919047",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
 					"moduleUUID": "00000000-0000-0000-0000-000000000000",
 					"command": "REMOVE_MODULE",
 					"data": {
 						"UUID": "00000000-0000-4000-8000-439942919047"
 					}
 				}
-			]
+			],
+			"changed": "ImageModule extends ObjectModule ( GUI completion ): like every ObjectModule, removal first releases its children"
 		}
 	],
 	"Image360Module": [
@@ -1949,13 +1957,21 @@
 			"step": "remove",
 			"payloads": [
 				{
+					"moduleUUID": "00000000-0000-4000-8000-548822850590",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
 					"moduleUUID": "00000000-0000-0000-0000-000000000000",
 					"command": "REMOVE_MODULE",
 					"data": {
 						"UUID": "00000000-0000-4000-8000-548822850590"
 					}
 				}
-			]
+			],
+			"changed": "ImageModule extends ObjectModule ( GUI completion ): like every ObjectModule, removal first releases its children"
 		}
 	],
 	"FileModule": [
