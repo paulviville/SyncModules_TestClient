@@ -333,6 +333,132 @@ export default function ( { describe, it } ) {
 			} );
 		} );
 
+		describe( "AvatarModule", ( ) => {
+			/**
+			 * Avatar with one ObjectModule part per role.
+			 * @param {Object} registry
+			 * @param {boolean} [sync]
+			 */
+			const createAvatar = ( registry, sync = false ) => {
+				const avatar = registry.addModule( "AvatarModule", crypto.randomUUID( ), sync );
+				const parts = { };
+				for ( const role of Object.values( avatar.roles ) ) {
+					parts[ role ] = registry.addModule( "ObjectModule", crypto.randomUUID( ), sync );
+				}
+				avatar.setParts( Object.fromEntries(
+					Object.entries( parts ).map( ( [ role, part ] ) => [ role, part.UUID ] )
+				), sync );
+				return { avatar, parts };
+			};
+
+			const pose = ( translation, rotation = [ 0, 0, 0, 1 ] ) => ( { translation, rotation } );
+
+			it( "setParts adds the parts as children", ( ) => {
+				const { registry } = createRegistry( );
+				const { avatar, parts } = createAvatar( registry );
+				Assert.deepEqual( avatar.children, Object.values( parts ).map( part => part.UUID ) );
+				Assert.equal( avatar.getPart( "left" ), parts.left );
+				Assert.equal( parts.head.parent, avatar.UUID );
+			}, memory );
+
+			it( "setParts ignores unknown roles", ( ) => {
+				const { registry } = createRegistry( );
+				const avatar = registry.addModule( "AvatarModule", crypto.randomUUID( ) );
+				captureConsole( [ "warn" ], ( ) => avatar.setParts( { tail: crypto.randomUUID( ) } ) );
+				Assert.deepEqual( Object.keys( avatar.parts ), [ "head", "left", "right", "chest" ] );
+			}, memory );
+
+			it( "updatePose moves the parts, keeps their scale and sends one command", ( ) => {
+				const { registry, outputs } = createRegistry( );
+				const { avatar, parts } = createAvatar( registry );
+				parts.left.updateTransform( { scale: [ 0.1, 0.1, 0.1 ] } );
+				outputs.length = 0;
+
+				avatar.updatePose( { head: pose( [ 0, 1.6, 0 ] ), left: pose( [ -0.3, 1, -0.2 ] ) }, true );
+
+				Assert.deepEqual( parts.head.transform.translation, [ 0, 1.6, 0 ] );
+				Assert.deepEqual( parts.left.transform.translation, [ -0.3, 1, -0.2 ] );
+				Assert.deepEqual( parts.left.transform.scale, [ 0.1, 0.1, 0.1 ] );
+				Assert.deepEqual( parts.right.transform.translation, [ 0, 0, 0 ], "missing role unchanged" );
+				Assert.deepEqual( outputs.map( payload => payload.command ), [ avatar.commands.updatePose ] );
+			}, memory );
+
+			it( "updatePose sets the tracked roles, null is not tracked", ( ) => {
+				const { registry } = createRegistry( );
+				const { avatar } = createAvatar( registry );
+				avatar.updatePose( { head: pose( [ 0, 1.6, 0 ] ), left: pose( [ 0, 1, 0 ] ), right: null } );
+				Assert.deepEqual( avatar.tracked, { head: true, left: true, right: false } );
+				avatar.updatePose( { left: null } );
+				Assert.deepEqual( avatar.tracked, { head: true, left: false, right: false } );
+			}, memory );
+
+			it( "the chest follows the head, around the vertical axis only", ( ) => {
+				const { registry } = createRegistry( );
+				const { avatar, parts } = createAvatar( registry );
+				const half = Math.SQRT1_2;
+
+				const pitch = Math.PI / 8; /// looking 45° up
+				avatar.updatePose( { head: pose( [ 1, 1.6, 2 ], [ Math.sin( pitch ), 0, 0, Math.cos( pitch ) ] ) } );
+				Assert.deepEqual( parts.chest.transform.translation, [ 1, 1.6, 2 ] );
+				const [ x, y, z, w ] = parts.chest.transform.rotation;
+				Assert.ok( Math.abs( x ) + Math.abs( y ) + Math.abs( z ) < 1e-6 && Math.abs( w ) > 0.999999, "no pitch" );
+
+				avatar.updatePose( { head: pose( [ 0, 1.6, 0 ], [ 0, half, 0, half ] ) } ); /// turned left
+				const chestRotation = parts.chest.transform.rotation;
+				Assert.ok( [ 0, half, 0, half ].every( ( value, i ) => Math.abs( value - chestRotation[ i ] ) < 1e-6 ), "yaw kept" );
+			}, memory );
+
+			it( "a part that leaves the avatar loses its role", ( ) => {
+				const { registry } = createRegistry( );
+				const { avatar, parts } = createAvatar( registry );
+				avatar.removeChildren( [ parts.left.UUID ] );
+				Assert.equal( avatar.parts.left, null );
+
+				const other = registry.addModule( "ObjectModule", crypto.randomUUID( ) );
+				other.addChildren( [ parts.right.UUID ] ); /// moved to another parent
+				Assert.equal( avatar.parts.right, null );
+
+				registry.removeModule( parts.head.UUID );
+				Assert.equal( avatar.parts.head, null );
+			}, memory );
+
+			it( "parts and tracked survive getState / setState", ( ) => {
+				const { registry } = createRegistry( );
+				const { avatar } = createAvatar( registry );
+				avatar.updatePose( { head: pose( [ 0, 1.6, 0 ] ), right: pose( [ 0, 1, 0 ] ) } );
+				const { module: target } = createModule( "AvatarModule" ); /// other registry: no part moves
+				target.setState( json( avatar.getState( ) ) );
+				Assert.deepEqual( target.parts, avatar.parts );
+				Assert.deepEqual( target.tracked, avatar.tracked );
+			}, memory );
+
+			it( "peers, server and late joiners get the part poses from one command", async ( context ) => {
+				await withNetwork( context, 2, async ( network ) => {
+					const [ peer0, peer1 ] = network.peers;
+					const { avatar, parts } = createAvatar( peer0.registry, true );
+					await network.flush( );
+					network.resetLogs( );
+
+					avatar.updatePose( { head: pose( [ 0, 1.6, 0 ] ), left: pose( [ -0.3, 1, 0 ] ), right: null }, true );
+					await network.flush( );
+
+					Assert.deepEqual( peer0.sent.map( payload => payload.command ), [ avatar.commands.updatePose ] );
+					Assert.deepEqual( peer1.sent, [ ], "peer echoed" );
+					const fromServer = network.messages.filter( message => message.from == "server" && message.to == peer0.name );
+					Assert.deepEqual( fromServer, [ ], "server echoed" );
+
+					const late = await network.addPeer( );
+					await network.flush( );
+					for ( const registry of [ peer1.registry, network.server, late.registry ] ) {
+						Assert.deepEqual( registry.getModule( parts.left.UUID ).transform.translation, [ -0.3, 1, 0 ] );
+						Assert.deepEqual( registry.getModule( parts.chest.UUID ).transform.translation, [ 0, 1.6, 0 ] );
+						Assert.deepEqual( registry.getModule( avatar.UUID ).tracked, { head: true, left: true, right: false } );
+						Assert.equal( registry.getModule( avatar.UUID ).getPart( "left" )?.UUID, parts.left.UUID );
+					}
+				} );
+			}, memory );
+		} );
+
 		describe( "GLTFModule ( legacy )", ( ) => {
 			it( "remote LOCK applies the lock", ( ) => {
 				const { module } = createModule( "GLTFModule" );
