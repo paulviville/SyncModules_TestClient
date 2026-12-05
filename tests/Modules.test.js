@@ -459,6 +459,182 @@ export default function ( { describe, it } ) {
 			}, memory );
 		} );
 
+		describe( "AudioModule", ( ) => {
+			const data = { name: "a.mp3", type: "audio/mpeg", data: "data:audio/mpeg;base64,AAAA", duration: 10 };
+
+			/// module playing since `seconds` ago, from offset
+			const playingSince = ( module, seconds, offset = 0 ) =>
+				module.setPlayback( { playing: true, offset, startTime: Date.now( ) - seconds * 1000 } );
+
+			it( "commands notify the same data they send", ( ) => {
+				const { module, outputs } = createModule( "AudioModule" );
+				const changes = [ ];
+				module.setOnChange( module.commands.any, ( changeData, change ) => changes.push( { change, data: json( changeData ) } ) );
+
+				module.setData( data, true );
+				module.setLoop( true, true );
+				module.setVolume( 0.5, true );
+				module.play( true, true );
+				module.play( false, true );
+				module.stop( true );
+
+				Assert.deepEqual( outputs.map( payload => payload.command ), [ "SET_DATA", "SET_LOOP", "SET_VOLUME", "PLAY", "PLAY", "PLAY" ] );
+				outputs.forEach( ( payload, i ) => {
+					Assert.deepEqual( changes[ i ], { change: payload.command, data: json( payload.data ) } );
+				} );
+			}, memory );
+
+			it( "play, pause and stop set the playback", ( ) => {
+				const { module } = createModule( "AudioModule" );
+				module.setData( data );
+
+				module.play( );
+				Assert.equal( module.playing, true );
+				Assert.equal( module.playback.offset, 0 );
+				Assert.ok( module.playback.startTime <= Date.now( ) );
+
+				playingSince( module, 3 );
+				module.play( false );
+				Assert.deepEqual( module.playback.playing, false );
+				Assert.equal( module.playback.startTime, null );
+				Assert.ok( Math.abs( module.playback.offset - 3 ) < 0.1, `paused at ${ module.playback.offset }` );
+
+				module.play( );
+				Assert.ok( Math.abs( module.playback.offset - 3 ) < 0.1, "resumed from the pause position" );
+
+				module.stop( );
+				Assert.deepEqual( module.playback, { playing: false, offset: 0, startTime: null } );
+			}, memory );
+
+			it( "currentTime loops, stops at the end otherwise", ( ) => {
+				const { module } = createModule( "AudioModule" );
+				module.setData( data );
+
+				playingSince( module, 13 );
+				Assert.equal( module.ended, true );
+				Assert.equal( module.currentTime, 10 );
+
+				module.setLoop( true );
+				Assert.equal( module.ended, false );
+				Assert.ok( Math.abs( module.currentTime - 3 ) < 0.1, `looped to ${ module.currentTime }` );
+			}, memory );
+
+			it( "play( true ) on an ended track restarts it", ( ) => {
+				const { module } = createModule( "AudioModule" );
+				module.setData( data );
+				playingSince( module, 13 );
+
+				module.play( );
+				Assert.equal( module.playback.offset, 0 );
+				Assert.equal( module.ended, false );
+			}, memory );
+
+			it( "local setLoop while playing restarts from the current position first", ( ) => {
+				const { module, outputs } = createModule( "AudioModule" );
+				module.setData( data );
+				module.setLoop( true );
+				playingSince( module, 13 );
+
+				module.setLoop( false, true );
+				Assert.deepEqual( outputs.map( payload => payload.command ), [ "PLAY", "SET_LOOP" ] );
+				Assert.ok( Math.abs( outputs[ 0 ].data.offset - 3 ) < 0.1, `rebased at ${ outputs[ 0 ].data.offset }` );
+				Assert.equal( module.ended, false );
+			}, memory );
+
+			it( "local setData stops the playback first", ( ) => {
+				const { module, outputs } = createModule( "AudioModule" );
+				module.setData( data );
+				playingSince( module, 2 );
+
+				module.setData( { ...data, name: "b.mp3" }, true );
+				Assert.deepEqual( outputs.map( payload => payload.command ), [ "PLAY", "SET_DATA" ] );
+				Assert.equal( module.playing, false );
+			}, memory );
+
+			it( "received commands are applied as sent", ( ) => {
+				const { module, outputs } = createModule( "AudioModule" );
+				const playback = { playing: true, offset: 4, startTime: 1000 };
+				inputCommand( module, module.commands.setLoop, { loop: true } );
+				inputCommand( module, module.commands.play, playback );
+				inputCommand( module, module.commands.setData, { data } );
+				Assert.deepEqual( module.playback, playback );
+				Assert.deepEqual( module.data, data );
+				Assert.deepEqual( outputs, [ ], "echoed" );
+			}, memory );
+
+			it( "late joiners get the playback and compute the same position", async ( context ) => {
+				await withNetwork( context, 1, async ( network ) => {
+					const [ peer0 ] = network.peers;
+					const module = peer0.registry.addModule( "AudioModule", crypto.randomUUID( ), true );
+					await network.flush( );
+					module.setData( data, true );
+					module.setLoop( true, true );
+					module.setVolume( 0.25, true );
+					module.setPlayback( { playing: true, offset: 1, startTime: Date.now( ) - 12000 }, true );
+					await network.flush( );
+
+					const late = await network.addPeer( );
+					await network.flush( );
+					const copy = late.registry.getModule( module.UUID );
+					Assert.ok( copy, "module not received" );
+					Assert.deepEqual( copy.playback, module.playback );
+					Assert.deepEqual( [ copy.loop, copy.volume, copy.data ], [ true, 0.25, data ] );
+					Assert.ok( Math.abs( copy.currentTime - 3 ) < 0.1, `late joiner at ${ copy.currentTime }` );
+				} );
+			}, memory );
+		} );
+
+		describe( "PositionalAudioModule", ( ) => {
+			it( "commands notify the same data they send, state round trip", ( ) => {
+				const { module, outputs } = createModule( "PositionalAudioModule" );
+				const changes = [ ];
+				module.setOnChange( module.commands.any, ( changeData, change ) => changes.push( { change, data: json( changeData ) } ) );
+
+				module.setRefDistance( 2, true );
+				module.setMaxDistance( 50, true );
+				module.setRolloffFactor( 3, true );
+				module.setDistanceModel( "linear", true );
+				module.setDirectionalCone( { innerAngle: 90, outerAngle: 180, outerGain: 0.2 }, true );
+
+				Assert.deepEqual( outputs.map( payload => payload.command ),
+					[ "SET_REF_DISTANCE", "SET_MAX_DISTANCE", "SET_ROLLOFF_FACTOR", "SET_DISTANCE_MODEL", "SET_DIRECTIONAL_CONE" ] );
+				outputs.forEach( ( payload, i ) => {
+					Assert.deepEqual( changes[ i ], { change: payload.command, data: json( payload.data ) } );
+				} );
+
+				const { module: copy } = createModule( "PositionalAudioModule" );
+				copy.setState( json( module.getState( ) ) );
+				Assert.deepEqual(
+					[ copy.refDistance, copy.maxDistance, copy.rolloffFactor, copy.distanceModel, copy.cone ],
+					[ 2, 50, 3, "linear", { innerAngle: 90, outerAngle: 180, outerGain: 0.2 } ] );
+			}, memory );
+
+			it( "partial cone keeps the other fields", ( ) => {
+				const { module } = createModule( "PositionalAudioModule" );
+				module.setDirectionalCone( { outerGain: 0.5 } );
+				Assert.deepEqual( module.cone, { innerAngle: 360, outerAngle: 360, outerGain: 0.5 } );
+			}, memory );
+
+			it( "unknown distance model is ignored", ( ) => {
+				const { module, outputs } = createModule( "PositionalAudioModule" );
+				const calls = captureConsole( [ "warn" ], ( ) => module.setDistanceModel( "cubic", true ) );
+				Assert.equal( module.distanceModel, "inverse" );
+				Assert.deepEqual( outputs, [ ] );
+				Assert.equal( calls.length, 1 );
+			}, memory );
+
+			it( "showHelper is local: notified, never sent, not in the state", ( ) => {
+				const { module, outputs } = createModule( "PositionalAudioModule" );
+				const notified = [ ];
+				module.setOnChange( module.constructor.changes.showHelper, ( { visible } ) => notified.push( visible ) );
+				module.showHelper( false );
+				Assert.deepEqual( notified, [ false ] );
+				Assert.equal( module.helperVisible, false );
+				Assert.deepEqual( outputs, [ ] );
+				Assert.equal( module.getState( ).helperVisible, undefined );
+			}, memory );
+		} );
+
 		describe( "GLTFModule ( legacy )", ( ) => {
 			it( "remote LOCK applies the lock", ( ) => {
 				const { module } = createModule( "GLTFModule" );
