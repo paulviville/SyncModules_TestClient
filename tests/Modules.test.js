@@ -635,6 +635,52 @@ export default function ( { describe, it } ) {
 			}, memory );
 		} );
 
+		describe( "NoteModule", ( ) => {
+			it( "updateText notifies the same data it sends, state round trip", ( ) => {
+				const { module, outputs } = createModule( "NoteModule" );
+				const changes = [ ];
+				module.setOnChange( module.commands.any, ( data, change ) => changes.push( { change, data: json( data ) } ) );
+				Assert.equal( module.text, "" );
+
+				module.updateText( "first\nsecond", true );
+				Assert.deepEqual( outputs.map( ( { command, data } ) => ( { command, data } ) ),
+					[ { command: "UPDATE_TEXT", data: { text: "first\nsecond" } } ] );
+				Assert.deepEqual( changes, [ { change: "UPDATE_TEXT", data: { text: "first\nsecond" } } ] );
+
+				const { module: copy } = createModule( "NoteModule" );
+				copy.setState( json( module.getState( ) ) );
+				Assert.equal( copy.text, "first\nsecond" );
+			}, memory );
+
+			it( "received text is applied, not echoed", ( ) => {
+				const { module, outputs } = createModule( "NoteModule" );
+				inputCommand( module, module.commands.updateText, { text: "received" } );
+				Assert.equal( module.text, "received" );
+				Assert.deepEqual( outputs, [ ], "echoed" );
+			}, memory );
+
+			it( "late joiners get the text, the transform and the parent", async ( context ) => {
+				await withNetwork( context, 1, async ( network ) => {
+					const [ peer0 ] = network.peers;
+					const parent = peer0.registry.addModule( "ObjectModule", crypto.randomUUID( ), true );
+					const note = peer0.registry.addModule( "NoteModule", crypto.randomUUID( ), true );
+					await network.flush( );
+					parent.addChildren( [ note.UUID ], true );
+					note.updateText( "note", true );
+					note.updateTransform( { translation: [ 1, 2, 3 ] }, true );
+					await network.flush( );
+
+					const late = await network.addPeer( );
+					await network.flush( );
+					const copy = late.registry.getModule( note.UUID );
+					Assert.ok( copy, "module not received" );
+					Assert.equal( copy.text, "note" );
+					Assert.equal( copy.parent, parent.UUID );
+					Assert.deepEqual( copy.transform.translation, [ 1, 2, 3 ] );
+				} );
+			} );
+		} );
+
 		describe( "GLTFModule ( legacy )", ( ) => {
 			it( "remote LOCK applies the lock", ( ) => {
 				const { module } = createModule( "GLTFModule" );
