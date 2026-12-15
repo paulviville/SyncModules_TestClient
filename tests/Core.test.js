@@ -196,6 +196,110 @@ export default function ( { describe, it } ) {
 			}, memory );
 		} );
 
+		describe( "tags", ( ) => {
+			const sent = ( outputs ) => outputs.map( ( { command, data } ) => ( { command, data } ) );
+
+			it( "addTag / removeTag set, notify { tag } and sync", ( ) => {
+				const { module, outputs } = createModule( "ScalarModule" );
+				const changes = [ ];
+				module.setOnChange( module.commands.any, ( data, change ) => changes.push( { change, data } ) );
+				outputs.length = 0;
+
+				module.addTag( "a", true );
+				Assert.ok( module.hasTag( "a" ) );
+				module.removeTag( "a", true );
+				Assert.equal( module.hasTag( "a" ), false );
+				Assert.deepEqual( changes, [ { change: "ADD_TAG", data: { tag: "a" } }, { change: "REMOVE_TAG", data: { tag: "a" } } ] );
+				Assert.deepEqual( sent( outputs ), [ { command: "ADD_TAG", data: { tag: "a" } }, { command: "REMOVE_TAG", data: { tag: "a" } } ] );
+			}, memory );
+
+			it( "adding a present tag or removing a missing one does nothing", ( ) => {
+				const { module, outputs } = createModule( "ScalarModule" );
+				module.addTag( "a" );
+				const changes = [ ];
+				module.setOnChange( module.commands.any, ( data ) => changes.push( data ) );
+				outputs.length = 0;
+
+				module.addTag( "a", true );
+				module.removeTag( "x", true );
+				Assert.deepEqual( changes, [ ] );
+				Assert.deepEqual( outputs, [ ] );
+				Assert.deepEqual( module.tags, [ "a" ] );
+			}, memory );
+
+			it( "tags returns a copy", ( ) => {
+				const { module } = createModule( "ScalarModule" );
+				module.addTag( "a" );
+				module.tags.push( "b" );
+				Assert.deepEqual( module.tags, [ "a" ] );
+			}, memory );
+
+			it( "a tag that is not a string is ignored with a warning", ( ) => {
+				const { module, outputs } = createModule( "ScalarModule" );
+				outputs.length = 0;
+				const calls = captureConsole( [ "warn", "error" ], ( ) => {
+					module.addTag( 5, true );
+					module.removeTag( null, true );
+					inputCommand( module, module.commands.addTag, undefined );
+					inputCommand( module, module.commands.addTag, { tag: 5 } );
+				} );
+				Assert.deepEqual( module.tags, [ ] );
+				Assert.deepEqual( outputs, [ ] );
+				Assert.deepEqual( calls.map( call => call.level ), [ "warn", "warn", "warn", "warn" ] );
+			}, memory );
+
+			it( "getState has no tags key while empty", ( ) => {
+				const { module } = createModule( "ScalarModule" );
+				Assert.equal( "tags" in module.getState( ), false );
+				module.addTag( "a" );
+				Assert.deepEqual( module.getState( ).tags, [ "a" ] );
+				module.removeTag( "a" );
+				Assert.equal( "tags" in module.getState( ), false );
+			}, memory );
+
+			it( "setState replaces the set, leaves it alone without tags, clears on a non array", ( ) => {
+				const { module } = createModule( "ObjectModule" );
+				module.addTag( "a" );
+				module.addTag( "b" );
+				const changes = [ ];
+				module.setOnChange( module.commands.any, ( data, change ) => changes.push( { change, data } ) );
+
+				module.setState( { tags: [ "b", "c" ] } );
+				Assert.deepEqual( module.tags, [ "b", "c" ] );
+				Assert.deepEqual( changes.filter( ( { change } ) => change.endsWith( "_TAG" ) ), [ { change: "REMOVE_TAG", data: { tag: "a" } }, { change: "ADD_TAG", data: { tag: "c" } } ] );
+
+				module.setState( { label: "old peer state" } );
+				Assert.deepEqual( module.tags, [ "b", "c" ] );
+
+				module.setState( { tags: "b" } );
+				Assert.deepEqual( module.tags, [ ] );
+			}, memory );
+
+			it( "received ADD_TAG / REMOVE_TAG apply and send nothing back", ( ) => {
+				const { module, outputs } = createModule( "TransformModule" );
+				outputs.length = 0;
+				inputCommand( module, module.commands.addTag, { tag: "a" } );
+				inputCommand( module, module.commands.addTag, { tag: "b" } );
+				inputCommand( module, module.commands.removeTag, { tag: "a" } );
+				Assert.deepEqual( module.tags, [ "b" ] );
+				Assert.deepEqual( outputs, [ ] );
+			}, memory );
+
+			it( "every type accepts tags and keeps them through getState / setState", ( ) => {
+				const failures = [ ];
+				for ( const type of moduleTypes( ) ) {
+					const { module: source } = createModule( type );
+					source.addTag( "t" );
+					const { module: target } = createModule( type );
+					target.setState( JSON.parse( JSON.stringify( source.getState( ) ) ) );
+					if ( !target.hasTag( "t" ) ) {
+						failures.push( type );
+					}
+				}
+				Assert.deepEqual( failures, [ ], "types losing their tags" );
+			}, memory );
+		} );
+
 		describe( "TemplateModule", ( ) => {
 			it( "templateMethod sets, notifies and syncs the property", ( ) => {
 				const module = new TemplateModule( crypto.randomUUID( ) );

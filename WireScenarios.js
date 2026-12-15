@@ -65,6 +65,14 @@ export const scenarios = [
 	{ type: "ModuleCore", steps: [
 		{ name: "setLabel", call: "setLabel", args: [ "core label", true ] },
 	] },
+	{ type: "ScalarModule", name: "ModuleCore tags", steps: [
+		{ name: "addTag a", call: "addTag", args: [ "a", true ] },
+		{ name: "addTag b", call: "addTag", args: [ "b", true ] },
+		{ name: "addTag a again", call: "addTag", args: [ "a", true ] },
+		{ name: "removeTag a", call: "removeTag", args: [ "a", true ] },
+		{ name: "removeTag x", call: "removeTag", args: [ "x", true ] },
+		{ name: "addTag c", call: "addTag", args: [ "c", true ] },
+	] },
 	{ type: "ScalarModule", steps: [
 		{ name: "updateValue", call: "updateValue", args: [ 3.5, true ] },
 		{ name: "setLabel", call: "setLabel", args: [ "scalar label", true ] },

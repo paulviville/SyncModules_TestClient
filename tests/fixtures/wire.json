@@ -3474,5 +3474,106 @@
 				}
 			]
 		}
+	],
+	"ModuleCore tags": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "ScalarModule",
+						"UUID": "00000000-0000-4000-8000-751982631630"
+					}
+				}
+			]
+		},
+		{
+			"step": "addTag a",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-751982631630",
+					"command": "ADD_TAG",
+					"data": {
+						"tag": "a"
+					}
+				}
+			]
+		},
+		{
+			"step": "addTag b",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-751982631630",
+					"command": "ADD_TAG",
+					"data": {
+						"tag": "b"
+					}
+				}
+			]
+		},
+		{
+			"step": "addTag a again",
+			"payloads": []
+		},
+		{
+			"step": "removeTag a",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-751982631630",
+					"command": "REMOVE_TAG",
+					"data": {
+						"tag": "a"
+					}
+				}
+			]
+		},
+		{
+			"step": "removeTag x",
+			"payloads": []
+		},
+		{
+			"step": "addTag c",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-751982631630",
+					"command": "ADD_TAG",
+					"data": {
+						"tag": "c"
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-751982631630",
+					"command": "SET_STATE",
+					"data": {
+						"label": "ScalarModule",
+						"lock": false,
+						"tags": [
+							"b",
+							"c"
+						],
+						"value": 0
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-751982631630"
+					}
+				}
+			]
+		}
 	]
 }
