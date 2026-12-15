@@ -1620,125 +1620,32 @@
 						"UUID": "00000000-0000-4000-8000-378312291805"
 					}
 				}
-			]
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
 		},
 		{
-			"step": "addDisplay",
+			"step": "setId",
 			"payloads": [
 				{
 					"moduleUUID": "00000000-0000-4000-8000-378312291805",
-					"command": "ADD_DISPLAY",
+					"command": "SET_ID",
 					"data": {
-						"display": {
-							"label": "display",
-							"UUID": "00000000-0000-4000-8000-000000000901",
-							"corners": [
-								[
-									0,
-									0,
-									0
-								],
-								[
-									1,
-									0,
-									0
-								],
-								[
-									0,
-									1,
-									0
-								],
-								[
-									1,
-									1,
-									0
-								]
-							]
-						}
+						"id": "display"
 					}
 				}
-			]
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
 		},
 		{
-			"step": "setMatrices",
+			"step": "setGeometries",
 			"payloads": [
 				{
 					"moduleUUID": "00000000-0000-4000-8000-378312291805",
-					"command": "SET_MATRICES",
+					"command": "SET_GEOMETRIES",
 					"data": {
-						"matrices": {
-							"UUID": "00000000-0000-4000-8000-000000000901",
-							"view": [
-								1,
-								0,
-								0,
-								0,
-								0,
-								1,
-								0,
-								0,
-								0,
-								0,
-								1,
-								0,
-								1,
-								2,
-								3,
-								1
-							],
-							"projection": [
-								1,
-								0,
-								0,
-								0,
-								0,
-								1,
-								0,
-								0,
-								0,
-								0,
-								1,
-								0,
-								1,
-								2,
-								3,
-								1
-							]
-						}
-					}
-				}
-			]
-		},
-		{
-			"step": "state",
-			"payloads": [
-				{
-					"moduleUUID": "00000000-0000-4000-8000-378312291805",
-					"command": "SET_STATE",
-					"data": {
-						"label": "DisplaysModule",
-						"transform": {
-							"translation": [
-								0,
-								0,
-								0
-							],
-							"rotation": [
-								0,
-								0,
-								0,
-								1
-							],
-							"scale": [
-								1,
-								1,
-								1
-							]
-						},
-						"displays": [
+						"geometries": [
 							{
 								"label": "display",
-								"UUID": "00000000-0000-4000-8000-000000000901",
 								"corners": [
 									[
 										0,
@@ -1760,54 +1667,135 @@
 										1,
 										0
 									]
-								],
-								"matrices": {
-									"view": [
-										1,
-										0,
-										0,
-										0,
-										0,
-										1,
-										0,
-										0,
-										0,
-										0,
-										1,
-										0,
-										1,
-										2,
-										3,
-										1
-									],
-									"projection": [
-										1,
-										0,
-										0,
-										0,
-										0,
-										1,
-										0,
-										0,
-										0,
-										0,
-										1,
-										0,
-										1,
-										2,
-										3,
-										1
-									]
-								}
+								]
 							}
 						]
 					}
 				}
-			]
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
+		},
+		{
+			"step": "setEye",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "SET_EYE",
+					"data": {
+						"eye": [
+							0.5,
+							0.5,
+							1
+						]
+					}
+				}
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
+		},
+		{
+			"step": "attachCamera",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "ATTACH_CAMERA",
+					"data": {
+						"index": 0,
+						"UUID": "00000000-0000-4000-8000-000000000902"
+					}
+				}
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
+		},
+		{
+			"step": "detachCamera",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "DETACH_CAMERA",
+					"data": {
+						"index": 0
+					}
+				}
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "SET_STATE",
+					"data": {
+						"label": "DisplaysModule",
+						"lock": false,
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"id": "display",
+						"geometries": [
+							{
+								"label": "display",
+								"corners": [
+									[
+										0,
+										0,
+										0
+									],
+									[
+										1,
+										0,
+										0
+									],
+									[
+										0,
+										1,
+										0
+									],
+									[
+										1,
+										1,
+										0
+									]
+								]
+							}
+						],
+						"eye": [
+							0.5,
+							0.5,
+							1
+						],
+						"cameras": {}
+					}
+				}
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
 		},
 		{
 			"step": "remove",
 			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-378312291805",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
 				{
 					"moduleUUID": "00000000-0000-0000-0000-000000000000",
 					"command": "REMOVE_MODULE",
@@ -1815,7 +1803,8 @@
 						"UUID": "00000000-0000-4000-8000-378312291805"
 					}
 				}
-			]
+			],
+			"changed": "DisplaysModule rework ( SyncModules 9ad6246 ): geometries, eye and attached OCameraModules replace addDisplay / setMatrices. Wire break accepted, old DisplaysModule clients are not supported"
 		}
 	],
 	"ImageModule": [
@@ -2811,6 +2800,182 @@
 					"command": "REMOVE_MODULE",
 					"data": {
 						"UUID": "00000000-0000-4000-8000-408387146595"
+					}
+				}
+			]
+		}
+	],
+	"OCameraModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "OCameraModule",
+						"UUID": "00000000-0000-4000-8000-100837903328"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateCamera",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-100837903328",
+					"command": "UPDATE_CAMERA",
+					"data": {
+						"camera": {
+							"fov": 60,
+							"aspect": 2,
+							"near": 0.5,
+							"far": 100
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "updateMatrix",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-100837903328",
+					"command": "UPDATE_MATRIX",
+					"data": {
+						"matrices": {
+							"view": [
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								1,
+								2,
+								3,
+								1
+							],
+							"projection": [
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								1,
+								2,
+								3,
+								1
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-100837903328",
+					"command": "SET_STATE",
+					"data": {
+						"label": "OCameraModule",
+						"lock": false,
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"camera": {
+							"fov": 60,
+							"aspect": 2,
+							"near": 0.5,
+							"far": 100
+						},
+						"matrices": {
+							"view": [
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								1,
+								2,
+								3,
+								1
+							],
+							"projection": [
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								0,
+								0,
+								0,
+								1,
+								0,
+								1,
+								2,
+								3,
+								1
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-100837903328",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-100837903328"
 					}
 				}
 			]

@@ -129,23 +129,144 @@ export default function ( { describe, it } ) {
 		} );
 
 		describe( "DisplaysModule", ( ) => {
-			const display = { label: "d", UUID: crypto.randomUUID( ), corners: [ [ 0, 0, 0 ], [ 1, 0, 0 ], [ 0, 1, 0 ], [ 1, 1, 0 ] ] };
+			const corners = [ [ -1, -1, 0 ], [ 1, -1, 0 ], [ -1, 1, 0 ], [ 1, 1, 0 ] ];
+			const geometries = [ { label: "wall", corners } ];
 
-			it( "setState accepts a display without matrices", ( ) => {
+			/** Displays module with OCameraModules a and b in the same registry. */
+			function withCamera ( ) {
+				const { module, registry, outputs } = createModule( "DisplaysModule" );
+				const camera = registry.addModule( "OCameraModule", crypto.randomUUID( ) );
+				const other = registry.addModule( "OCameraModule", crypto.randomUUID( ) );
+				return { module, camera, other, registry, outputs, a: camera.UUID, b: other.UUID };
+			}
+
+			it( "id, geometries and eye survive getState / setState", ( ) => {
 				const { module: source } = createModule( "DisplaysModule" );
-				source.addDisplay( display );
+				source.setId( "cave" );
+				source.setGeometries( geometries );
+				source.setEye( [ 0, 0, 2 ] );
+				source.attachCamera( 0, "camera" );
 				const { module: target } = createModule( "DisplaysModule" );
-				Assert.doesNotThrow( ( ) => target.setState( json( source.getState( ) ) ) );
-				Assert.equal( target.displays.length, 1 );
+				target.setState( json( source.getState( ) ) );
+				Assert.equal( target.id, "cave" );
+				Assert.deepEqual( target.geometries, source.geometries );
+				Assert.deepEqual( target.eye, [ 0, 0, 2 ] );
+				Assert.deepEqual( target.cameras, { 0: "camera" } );
 			}, memory );
 
-			it( "displays returns copies", ( ) => {
+			it( "geometries returns copies", ( ) => {
 				const { module } = createModule( "DisplaysModule" );
-				module.addDisplay( display );
-				module.displays[ 0 ].corners[ 0 ][ 0 ] = 42;
-				module.displays[ 0 ].label = "mutated";
-				Assert.equal( module.displays[ 0 ].corners[ 0 ][ 0 ], 0 );
-				Assert.equal( module.displays[ 0 ].label, "d" );
+				module.setGeometries( geometries );
+				module.geometries[ 0 ].corners[ 0 ][ 0 ] = 42;
+				module.geometries[ 0 ].label = "mutated";
+				Assert.equal( module.geometries[ 0 ].corners[ 0 ][ 0 ], -1 );
+				Assert.equal( module.geometries[ 0 ].label, "wall" );
+			}, memory );
+
+			it( "attachCamera adds a child, re-attaching replaces it, detachCamera removes it", ( ) => {
+				const { module, a, b } = withCamera( );
+				module.attachCamera( 0, a );
+				Assert.deepEqual( module.children, [ a ] );
+				module.attachCamera( 0, b );
+				Assert.deepEqual( module.children, [ b ] );
+				Assert.deepEqual( module.cameras, { 0: b } );
+				Assert.doesNotThrow( ( ) => module.detachCamera( 5 ) );
+				module.detachCamera( 0 );
+				Assert.deepEqual( module.children, [ ] );
+				Assert.deepEqual( module.cameras, { } );
+			}, memory );
+
+			it( "string and number indices share one key", ( ) => {
+				const { module } = createModule( "DisplaysModule" );
+				module.attachCamera( "0", "a" );
+				module.attachCamera( 0, "b" );
+				Assert.deepEqual( module.cameras, { 0: "b" } );
+				inputCommand( module, module.commands.detachCamera, { index: "0" } );
+				Assert.deepEqual( module.cameras, { } );
+				module.attachCamera( "x", "c" );
+				Assert.deepEqual( module.cameras, { } );
+			}, memory );
+
+			it( "setState detaches cameras missing from the state", ( ) => {
+				const { module, a, b } = withCamera( );
+				module.attachCamera( 0, a );
+				module.attachCamera( 1, b );
+				module.setState( { cameras: { 1: b } } );
+				Assert.deepEqual( module.cameras, { 1: b } );
+				Assert.deepEqual( module.children, [ b ] );
+			}, memory );
+
+			it( "offAxisMatrices: centered eye gives a symmetric frustum", ( ) => {
+				const DisplaysModule = createModule( "DisplaysModule" ).module.constructor;
+				const { view, projection } = DisplaysModule.offAxisMatrices( corners, [ 0, 0, 1 ], 1, 10 );
+				Assert.equal( projection[ 0 ], 1 );
+				Assert.equal( projection[ 5 ], 1 );
+				Assert.equal( projection[ 8 ], 0 );
+				Assert.equal( projection[ 9 ], 0 );
+				Assert.equal( projection[ 11 ], -1 );
+				Assert.deepEqual( view.slice( 12 ), [ -0, -0, -1, 1 ] );
+			}, memory );
+
+			it( "offAxisMatrices: eye on or behind the plane, degenerate corners give undefined", ( ) => {
+				const DisplaysModule = createModule( "DisplaysModule" ).module.constructor;
+				Assert.equal( DisplaysModule.offAxisMatrices( corners, [ 0, 0, 0 ], 1, 10 ), undefined );
+				Assert.equal( DisplaysModule.offAxisMatrices( corners, [ 0, 0, -1 ], 1, 10 ), undefined );
+				const flat = [ [ 0, 0, 0 ], [ 0, 0, 0 ], [ 0, 1, 0 ], [ 0, 1, 0 ] ];
+				Assert.equal( DisplaysModule.offAxisMatrices( flat, [ 0, 0, 1 ], 1, 10 ), undefined );
+			}, memory );
+
+			it( "computeMatrices sets the attached camera matrices", ( ) => {
+				const { module, camera, outputs } = withCamera( );
+				module.setGeometries( geometries );
+				module.attachCamera( 0, camera.UUID );
+				Assert.deepEqual( camera.matrices, { } );
+				module.computeMatrices( );
+				Assert.equal( camera.matrices.projection.length, 16 );
+				Assert.equal( camera.matrices.view.length, 16 );
+				Assert.equal( outputs.length, 0 );
+			}, memory );
+
+			it( "autoCompute sends UPDATE_MATRIX", ( ) => {
+				const { module, camera, outputs } = withCamera( );
+				module.autoCompute = true;
+				module.setGeometries( geometries );
+				module.attachCamera( 0, camera.UUID );
+				Assert.ok( outputs.some( payload => payload.moduleUUID == camera.UUID && payload.command == "UPDATE_MATRIX" ) );
+			}, memory );
+		} );
+
+		describe( "OCameraModule", ( ) => {
+			const MATRIX = [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 2, 3, 1 ];
+
+			it( "matrices are undefined until set", ( ) => {
+				const { module } = createModule( "OCameraModule" );
+				Assert.deepEqual( module.matrices, { } );
+			}, memory );
+
+			it( "updateCamera changes only the given fields", ( ) => {
+				const { module } = createModule( "OCameraModule" );
+				const before = module.camera;
+				module.updateCamera( { fov: 70 } );
+				Assert.deepEqual( module.camera, { ...before, fov: 70 } );
+			}, memory );
+
+			it( "updateMatrix keeps the matrix not given, and copies", ( ) => {
+				const { module } = createModule( "OCameraModule" );
+				const view = [ ...MATRIX ];
+				module.updateMatrix( { view } );
+				module.updateMatrix( { projection: MATRIX } );
+				view[ 0 ] = 42;
+				Assert.deepEqual( module.matrices, { view: MATRIX, projection: MATRIX } );
+			}, memory );
+
+			it( "camera and matrices survive getState / setState", ( ) => {
+				const { module: source } = createModule( "OCameraModule" );
+				source.updateCamera( { fov: 30, aspect: 2, near: 0.5, far: 100 } );
+				source.updateMatrix( { view: MATRIX, projection: MATRIX } );
+				const { module: target } = createModule( "OCameraModule" );
+				target.setState( json( source.getState( ) ) );
+				Assert.deepEqual( target.camera, source.camera );
+				Assert.deepEqual( target.matrices, source.matrices );
 			}, memory );
 		} );
 

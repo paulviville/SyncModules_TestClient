@@ -116,11 +116,18 @@ export const scenarios = [
 	{ type: "MeshModule", steps: [
 		{ name: "setData", run: ( m ) => m.setData( { positions: [ 0, 0, 0, 1, 0, 0, 0, 1, 0 ], indices: [ 0, 1, 2 ] }, true ) },
 	] },
-	{ type: "DisplaysModule", steps: [
-		{ name: "addDisplay", run: ( m ) => m.addDisplay( {
-			label: "display", UUID: fixedUUID( 901 ), corners: [ [ 0, 0, 0 ], [ 1, 0, 0 ], [ 0, 1, 0 ], [ 1, 1, 0 ] ],
-		}, true ) },
-		{ name: "setMatrices", run: ( m ) => m.setMatrices( { UUID: fixedUUID( 901 ), view: MATRIX, projection: MATRIX }, true ) },
+	{ type: "DisplaysModule", extraModules: [ { type: "OCameraModule", UUID: fixedUUID( 902 ) } ], steps: [
+		{ name: "setId", run: ( m ) => m.setId( "display", true ) },
+		{ name: "setGeometries", run: ( m ) => m.setGeometries( [
+			{ label: "display", corners: [ [ 0, 0, 0 ], [ 1, 0, 0 ], [ 0, 1, 0 ], [ 1, 1, 0 ] ] },
+		], true ) },
+		{ name: "setEye", run: ( m ) => m.setEye( [ 0.5, 0.5, 1 ], true ) },
+		{ name: "attachCamera", run: ( m ) => m.attachCamera( 0, fixedUUID( 902 ), true ) },
+		{ name: "detachCamera", run: ( m ) => m.detachCamera( 0, true ) },
+	] },
+	{ type: "OCameraModule", steps: [
+		{ name: "updateCamera", run: ( m ) => m.updateCamera( { fov: 60, aspect: 2, near: 0.5, far: 100 }, true ) },
+		{ name: "updateMatrix", run: ( m ) => m.updateMatrix( { view: MATRIX, projection: MATRIX }, true ) },
 	] },
 	{ type: "ImageModule", steps: [
 		{ name: "setImage", run: ( m ) => m.setImage( "data:image/png;base64,AAAA", true ) },
