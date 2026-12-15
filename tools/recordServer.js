@@ -205,12 +205,13 @@ const flows = [
 		system( "b", "INSTANCE_JOIN", { instanceUUID: INSTANCE, userUUID: "b" } ),
 		module( "a", { moduleUUID: REGISTRY_UUID, timestamp: 0, command: "ADD_MODULE", data: { type: "ScalarModule", UUID: fixedUUID( 981 ) } }, "b" ),
 	] },
-	{ name: "late_join_state", description: "A late joiner gets labels, Switch value, OPrimitive and GLTF lock from the server copy.", steps: [
+	{ name: "late_join_state", description: "A late joiner gets labels, Switch value, OPrimitive, GLTF lock and Scalar tags from the server copy.", steps: [
 		connect( "a" ),
 		system( "a", "INSTANCE_ADD", { instanceUUID: INSTANCE } ),
 		system( "a", "INSTANCE_JOIN", { instanceUUID: INSTANCE, userUUID: "a" } ),
 		...modulePayloads( ( registry ) => {
 			registry.addModule( "ScalarModule", fixedUUID( 982 ), true ).setLabel( "late label", true );
+			registry.getModule( fixedUUID( 982 ) ).addTag( "late tag", true );
 			registry.addModule( "SwitchModule", fixedUUID( 983 ), true ).toggle( true, true );
 			registry.addModule( "OPrimitiveModule", fixedUUID( 984 ), true ).setPrimitive( "Cone", true );
 			registry.addModule( "GLTFModule", fixedUUID( 985 ), true ).setLock( true, true );

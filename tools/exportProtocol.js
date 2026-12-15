@@ -31,6 +31,8 @@ const MALFORMED_CASES = [
 	{ name: "unknown module command", moduleUUID: TARGET_UUID, command: "NOT_A_COMMAND", data: { } },
 	{ name: "known command without data", moduleUUID: TARGET_UUID, command: "UPDATE_VALUE" },
 	{ name: "empty SET_STATE", moduleUUID: TARGET_UUID, command: "SET_STATE", data: { } },
+	{ name: "ADD_TAG without data", moduleUUID: TARGET_UUID, command: "ADD_TAG" },
+	{ name: "ADD_TAG with a number", moduleUUID: TARGET_UUID, command: "ADD_TAG", data: { tag: 5 } },
 ];
 
 /**
