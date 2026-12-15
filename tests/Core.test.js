@@ -2,7 +2,7 @@ import Assert from "../Assert.js";
 import ModuleCore from "../SyncModules/Core/ModuleCore.js";
 import ModuleTypes from "../SyncModules/Core/ModuleTypes.js";
 import TemplateModule from "../SyncModules/Core/TemplateModule.js";
-import ScalarModule from "../SyncModules/ScalarModule.js";
+import ScalarModule from "../SyncModules/values/ScalarModule.js";
 import { createRegistry, createModule, moduleTypes, inputCommand, captureConsole } from "../TestUtils.js";
 
 /**
