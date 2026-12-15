@@ -32,7 +32,9 @@ Adding a test file: export a default `function ( { describe, it } ) { ... }` and
 ## Wire fixtures
 `tests/fixtures/wire.json` holds the payloads sent by SyncModules `89f079e` (`main`, before the refactor) for every scenario. Timestamps are removed and random UUIDs are replaced with `<uuid:n>` tokens. The Wire compatibility tests check two things:
 - **output**: the current code sends the same commands, to the same modules, with data that contains the recorded data (extra keys are allowed);
-- **input**: the current code accepts the recorded payloads, both commands and `SET_STATE`, and sends nothing back.
+- **input**: the current code accepts the recorded payloads, both commands and `SET_STATE`, and sends nothing back, except the replies a scenario declares in `replies` (PingModule answers `PING` with `PONG`).
+
+Entries added after the refactor: `DisplaysModule` (re-recorded), `OCameraModule`, `NoteModule`, `PingModule`, `AvatarModule` and `AudioModule`. They were recorded from the `refactor` code, with `Date.now` pinned by `atTime` where the payload carries a time. PositionalAudioModule is experimental and has no entry.
 
 Steps marked `knownBug` were corrected by hand because the old code sent something broken there (see the step's note). Steps marked `changed` were edited by hand for an intended wire change ( the note says which ).
 

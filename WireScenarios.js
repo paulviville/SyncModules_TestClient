@@ -27,6 +27,23 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 const MATRIX = [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 2, 3, 1 ];
 
 /**
+ * Runs fn with Date.now( ) fixed, so steps that stamp the time record deterministic payloads.
+ * @param {number} now - ms
+ * @param {( ) => *} fn
+ * @returns {*} fn result
+ */
+function atTime ( now, fn ) {
+	const dateNow = Date.now;
+	Date.now = ( ) => now;
+	try {
+		return fn( );
+	}
+	finally {
+		Date.now = dateNow;
+	}
+}
+
+/**
  * @typedef {Object} ScenarioStep
  * @property {string} name
  * @property {( module: Object, registry: ModulesRegistry ) => void} run - performs one synced change
@@ -36,6 +53,7 @@ const MATRIX = [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 2, 3, 1 ];
  * @typedef {Object} Scenario
  * @property {string} type - module type
  * @property {Array<{ type: string, UUID: string }>} [extraModules] - added before the module ( not recorded )
+ * @property {string[]} [replies] - commands a receiver sends on purpose ( PingModule answers PING with PONG )
  * @property {ScenarioStep[]} steps
  */
 
@@ -162,6 +180,32 @@ export const scenarios = [
 	{ type: "SkeletonModule", steps: [
 		{ name: "setBones", run: ( m ) => m.setBones( [ { UUID: fixedUUID( 940 ), parent: REGISTRY_UUID }, { UUID: fixedUUID( 941 ), parent: fixedUUID( 940 ) } ], true ) },
 		{ name: "setTransforms", run: ( m ) => m.setTransforms( [ { UUID: fixedUUID( 941 ), transform: { translation: [ 1, 0, 0 ] } } ], true ) },
+	] },
+	{ type: "NoteModule", steps: [
+		{ name: "updateText", run: ( m ) => m.updateText( "first line\nsecond line", true ) },
+		{ name: "updateTransform", run: ( m ) => m.updateTransform( { translation: [ 0, 1, 0 ] }, true ) },
+	] },
+	{ type: "PingModule", replies: [ "PONG" ], steps: [
+		{ name: "ping", run: ( m ) => atTime( 1000, ( ) => m.ping( true ) ) },
+		{ name: "pong", run: ( m ) => atTime( 1010, ( ) => m.pong( { pingTime: 1000, pinger: fixedUUID( 970 ) }, true ) ) },
+	] },
+	{ type: "AvatarModule", extraModules: [
+		{ type: "ObjectModule", UUID: fixedUUID( 960 ) },
+		{ type: "ObjectModule", UUID: fixedUUID( 961 ) },
+		{ type: "ObjectModule", UUID: fixedUUID( 962 ) },
+	], steps: [
+		{ name: "setParts", run: ( m ) => m.setParts( { head: fixedUUID( 960 ), left: fixedUUID( 961 ), chest: fixedUUID( 962 ) }, true ) },
+		{ name: "setTracked", run: ( m ) => m.setTracked( { left: true }, true ) },
+		{ name: "updatePose", run: ( m ) => m.updatePose( { head: { translation: [ 0, 1.6, 0 ], rotation: [ 0, 0, 0, 1 ] }, left: null }, true ) },
+	] },
+	{ type: "AudioModule", steps: [
+		{ name: "setData", run: ( m ) => m.setData( { name: "a.ogg", type: "audio/ogg", data: "data:audio/ogg;base64,AAAA", duration: 10 }, true ) },
+		{ name: "setLoop", run: ( m ) => m.setLoop( true, true ) },
+		{ name: "setVolume", run: ( m ) => m.setVolume( 0.5, true ) },
+		{ name: "setPlayback", run: ( m ) => m.setPlayback( { playing: true, offset: 2, startTime: 1000 }, true ) },
+		{ name: "play false", run: ( m ) => atTime( 4000, ( ) => m.play( false, true ) ) },
+		{ name: "play", run: ( m ) => atTime( 5000, ( ) => m.play( true, true ) ) },
+		{ name: "stop", run: ( m ) => m.stop( true ) },
 	] },
 	{ type: "GLTFModule", steps: [
 		{ name: "setNodesMap", run: ( m ) => m.setNodesMap( [ { nodeId: 0, nodeUUID: fixedUUID( 950 ) } ], true ) },

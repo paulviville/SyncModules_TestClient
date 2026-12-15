@@ -2980,5 +2980,499 @@
 				}
 			]
 		}
+	],
+	"NoteModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "NoteModule",
+						"UUID": "00000000-0000-4000-8000-244844847390"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateText",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-244844847390",
+					"command": "UPDATE_TEXT",
+					"data": {
+						"text": "first line\nsecond line"
+					}
+				}
+			]
+		},
+		{
+			"step": "updateTransform",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-244844847390",
+					"command": "UPDATE_TRANSFORM",
+					"data": {
+						"transform": {
+							"translation": [
+								0,
+								1,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-244844847390",
+					"command": "SET_STATE",
+					"data": {
+						"label": "NoteModule",
+						"lock": false,
+						"transform": {
+							"translation": [
+								0,
+								1,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"text": "first line\nsecond line"
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-244844847390",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-244844847390"
+					}
+				}
+			]
+		}
+	],
+	"PingModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "PingModule",
+						"UUID": "00000000-0000-4000-8000-843442266782"
+					}
+				}
+			]
+		},
+		{
+			"step": "ping",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-843442266782",
+					"command": "PING",
+					"data": {
+						"pingTime": 1000,
+						"pinger": "<uuid:0>"
+					}
+				}
+			]
+		},
+		{
+			"step": "pong",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-843442266782",
+					"command": "PONG",
+					"data": {
+						"pingTime": 1000,
+						"pinger": "00000000-0000-4000-8000-000000000970",
+						"pongTime": 1010,
+						"ponger": "<uuid:0>"
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-843442266782",
+					"command": "SET_STATE",
+					"data": {
+						"label": "PingModule",
+						"lock": false
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-843442266782"
+					}
+				}
+			]
+		}
+	],
+	"AvatarModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "AvatarModule",
+						"UUID": "00000000-0000-4000-8000-487049015621"
+					}
+				}
+			]
+		},
+		{
+			"step": "setParts",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-487049015621",
+					"command": "SET_PARTS",
+					"data": {
+						"parts": {
+							"head": "00000000-0000-4000-8000-000000000960",
+							"left": "00000000-0000-4000-8000-000000000961",
+							"chest": "00000000-0000-4000-8000-000000000962"
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "setTracked",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-487049015621",
+					"command": "SET_TRACKED",
+					"data": {
+						"tracked": {
+							"left": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "updatePose",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-487049015621",
+					"command": "UPDATE_POSE",
+					"data": {
+						"pose": {
+							"head": {
+								"translation": [
+									0,
+									1.6,
+									0
+								],
+								"rotation": [
+									0,
+									0,
+									0,
+									1
+								]
+							},
+							"left": null
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-487049015621",
+					"command": "SET_STATE",
+					"data": {
+						"label": "AvatarModule",
+						"lock": false,
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [
+							"00000000-0000-4000-8000-000000000960",
+							"00000000-0000-4000-8000-000000000961",
+							"00000000-0000-4000-8000-000000000962"
+						],
+						"parts": {
+							"head": "00000000-0000-4000-8000-000000000960",
+							"left": "00000000-0000-4000-8000-000000000961",
+							"right": null,
+							"chest": "00000000-0000-4000-8000-000000000962"
+						},
+						"tracked": {
+							"head": true,
+							"left": false,
+							"right": false
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-487049015621",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": [
+							"00000000-0000-4000-8000-000000000960",
+							"00000000-0000-4000-8000-000000000961",
+							"00000000-0000-4000-8000-000000000962"
+						]
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-487049015621"
+					}
+				}
+			]
+		}
+	],
+	"AudioModule": [
+		{
+			"step": "add",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "ADD_MODULE",
+					"data": {
+						"type": "AudioModule",
+						"UUID": "00000000-0000-4000-8000-553197735362"
+					}
+				}
+			]
+		},
+		{
+			"step": "setData",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "SET_DATA",
+					"data": {
+						"data": {
+							"name": "a.ogg",
+							"type": "audio/ogg",
+							"data": "data:audio/ogg;base64,AAAA",
+							"duration": 10
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "setLoop",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "SET_LOOP",
+					"data": {
+						"loop": true
+					}
+				}
+			]
+		},
+		{
+			"step": "setVolume",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "SET_VOLUME",
+					"data": {
+						"volume": 0.5
+					}
+				}
+			]
+		},
+		{
+			"step": "setPlayback",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "PLAY",
+					"data": {
+						"playing": true,
+						"offset": 2,
+						"startTime": 1000
+					}
+				}
+			]
+		},
+		{
+			"step": "play false",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "PLAY",
+					"data": {
+						"playing": false,
+						"offset": 5,
+						"startTime": null
+					}
+				}
+			]
+		},
+		{
+			"step": "play",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "PLAY",
+					"data": {
+						"playing": true,
+						"offset": 5,
+						"startTime": 5000
+					}
+				}
+			]
+		},
+		{
+			"step": "stop",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "PLAY",
+					"data": {
+						"playing": false,
+						"offset": 0,
+						"startTime": null
+					}
+				}
+			]
+		},
+		{
+			"step": "state",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "SET_STATE",
+					"data": {
+						"label": "AudioModule",
+						"lock": false,
+						"transform": {
+							"translation": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								0,
+								0,
+								1
+							],
+							"scale": [
+								1,
+								1,
+								1
+							]
+						},
+						"children": [],
+						"data": {
+							"name": "a.ogg",
+							"type": "audio/ogg",
+							"data": "data:audio/ogg;base64,AAAA",
+							"duration": 10
+						},
+						"loop": true,
+						"volume": 0.5,
+						"playback": {
+							"playing": false,
+							"offset": 0,
+							"startTime": null
+						}
+					}
+				}
+			]
+		},
+		{
+			"step": "remove",
+			"payloads": [
+				{
+					"moduleUUID": "00000000-0000-4000-8000-553197735362",
+					"command": "REMOVE_CHILDREN",
+					"data": {
+						"children": []
+					}
+				},
+				{
+					"moduleUUID": "00000000-0000-0000-0000-000000000000",
+					"command": "REMOVE_MODULE",
+					"data": {
+						"UUID": "00000000-0000-4000-8000-553197735362"
+					}
+				}
+			]
+		}
 	]
 }

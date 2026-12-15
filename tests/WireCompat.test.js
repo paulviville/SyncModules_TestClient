@@ -117,7 +117,8 @@ export default function ( { describe, it } ) {
 
 					replay( registry, stepPayloads( fixture, step => step.step != "state" ) );
 
-					Assert.deepEqual( outputs.map( payload => payload.command ), [ ], "receiver echoed commands" );
+					const echoed = outputs.map( payload => payload.command ).filter( command => !( scenario.replies ?? [ ] ).includes( command ) );
+					Assert.deepEqual( echoed, [ ], "receiver echoed commands" );
 				}, { modes: [ "memory" ] } );
 			} );
 		}

@@ -802,6 +802,135 @@ export default function ( { describe, it } ) {
 			} );
 		} );
 
+		describe( "PointsModule", ( ) => {
+			const A = { UUID: "a", position: [ 1, 2, 3 ] };
+			const B = { UUID: "b", position: [ 4, 5, 6 ] };
+
+			it( "add, update and remove send only the given points", ( ) => {
+				const { module, outputs } = createModule( "PointsModule" );
+				module.addPoints( [ A, B ], true );
+				module.updatePoints( [ { UUID: "a", position: [ 0, 0, 1 ] } ], true );
+				module.removePoints( [ { UUID: "b" } ], true );
+
+				Assert.deepEqual( outputs.slice( -3 ).map( payload => [ payload.command, json( payload.data ) ] ), [
+					[ module.commands.addPoints, { points: [ A, B ] } ],
+					[ module.commands.updatePoints, { points: [ { UUID: "a", position: [ 0, 0, 1 ] } ] } ],
+					[ module.commands.removePoints, { points: [ { UUID: "b" } ] } ],
+				] );
+				Assert.deepEqual( module.points, [ { UUID: "a", position: [ 0, 0, 1 ] } ] );
+			}, memory );
+
+			it( "onChange gets every point, not only the changed ones", ( ) => {
+				const { module } = createModule( "PointsModule" );
+				module.addPoints( [ A ] );
+				const changes = [ ];
+				module.setOnChange( module.commands.addPoints, ( data ) => changes.push( json( data ) ) );
+				module.addPoints( [ B ] );
+				Assert.deepEqual( changes, [ { points: [ A, B ] } ] );
+			}, memory );
+
+			it( "missing coordinates become 0, positions are copies", ( ) => {
+				const { module } = createModule( "PointsModule" );
+				const position = [ 1 ];
+				module.addPoints( [ { UUID: "a", position } ] );
+				position[ 0 ] = 9;
+				Assert.deepEqual( module.getPoint( "a" ), [ 1, 0, 0 ] );
+				module.points[ 0 ].position[ 0 ] = 9;
+				Assert.deepEqual( module.getPoint( "a" ), [ 1, 0, 0 ] );
+			}, memory );
+
+			it( "update and remove of unknown points do nothing", ( ) => {
+				const { module } = createModule( "PointsModule" );
+				module.addPoints( [ A ] );
+				module.updatePoints( [ { UUID: "x", position: [ 0, 0, 0 ] } ] );
+				module.removePoints( [ { UUID: "x" } ] );
+				Assert.deepEqual( module.points, [ A ] );
+			}, memory );
+
+			it( "clear empties the points and syncs CLEAR", ( ) => {
+				const { module, outputs } = createModule( "PointsModule" );
+				module.addPoints( [ A, B ] );
+				module.clear( true );
+				Assert.deepEqual( module.points, [ ] );
+				Assert.equal( outputs.at( -1 ).command, module.commands.clear );
+			}, memory );
+
+			/// skipped: known defect, architecture doc §7.1 ( kept by the user )
+			it( "setState replaces the points instead of adding to them ( defect §7.1, skipped )", ( ) => {
+				const { module } = createModule( "PointsModule" );
+				module.addPoints( [ A ] );
+				module.setState( { points: [ B ] } );
+				Assert.deepEqual( module.points, [ B ] );
+			}, { modes: [ ] } );
+		} );
+
+		describe( "TriggerModule", ( ) => {
+			it( "trigger notifies and syncs every time, with no state", ( ) => {
+				const { module, outputs } = createModule( "TriggerModule" );
+				let count = 0;
+				module.setOnChange( module.commands.trigger, ( ) => count++ );
+				module.trigger( true );
+				module.trigger( true );
+				Assert.equal( count, 2 );
+				Assert.deepEqual( outputs.filter( payload => payload.moduleUUID == module.UUID ).map( payload => payload.command ),
+					[ module.commands.trigger, module.commands.trigger ] );
+				Assert.deepEqual( Object.keys( json( module.getState( ) ) ).sort( ), [ "label", "lock" ] );
+			}, memory );
+
+			it( "a received TRIGGER notifies and is not sent back", ( ) => {
+				const { module, outputs } = createModule( "TriggerModule" );
+				let count = 0;
+				module.setOnChange( module.commands.trigger, ( ) => count++ );
+				const sent = outputs.length;
+				inputCommand( module, module.commands.trigger, { } );
+				Assert.equal( count, 1 );
+				Assert.equal( outputs.length, sent );
+			}, memory );
+		} );
+
+		describe( "Lights", ( ) => {
+			const lights = {
+				AmbientLightModule: { },
+				DirectionalLightModule: { target: [ 1, 2, 3 ] },
+				PointLightModule: { distance: 5, decay: 2 },
+				SpotLightModule: { distance: 5, decay: 2, penumbra: 0.3, angle: 0.5 },
+			};
+
+			it( "every light is an ObjectModule with color and intensity", ( ) => {
+				for ( const type of Object.keys( lights ) ) {
+					const { module } = createModule( type );
+					Assert.ok( "transform" in json( module.getState( ) ), `${ type }: no transform` );
+					module.setColor( [ 1, 0, 0 ] );
+					module.setIntensity( 0.5 );
+					Assert.deepEqual( [ module.color, module.intensity ], [ [ 1, 0, 0 ], 0.5 ], type );
+				}
+			}, memory );
+
+			it( "SpotLightModule inherits the PointLightModule commands", ( ) => {
+				const { module } = createModule( "SpotLightModule" );
+				inputCommand( module, module.commands.setDistance, { distance: 7 } );
+				Assert.equal( module.distance, 7 );
+			}, memory );
+
+			it( "the full state survives getState / setState", ( ) => {
+				for ( const [ type, fields ] of Object.entries( lights ) ) {
+					const { module } = createModule( type );
+					module.setColor( [ 0, 1, 0 ] );
+					module.setIntensity( 2 );
+					module.updateTransform( { translation: [ 1, 1, 1 ] } );
+					module.setState( { ...json( module.getState( ) ), ...fields } );
+
+					const { module: copy } = createModule( type );
+					copy.setState( json( module.getState( ) ) );
+					Assert.deepEqual( json( copy.getState( ) ), json( module.getState( ) ), type );
+					for ( const [ key, value ] of Object.entries( fields ) ) {
+						Assert.deepEqual( copy[ key ], value, `${ type }.${ key }` );
+					}
+					Assert.deepEqual( [ copy.color, copy.intensity ], [ [ 0, 1, 0 ], 2 ], type );
+				}
+			}, memory );
+		} );
+
 		describe( "GLTFModule ( legacy )", ( ) => {
 			it( "remote LOCK applies the lock", ( ) => {
 				const { module } = createModule( "GLTFModule" );
