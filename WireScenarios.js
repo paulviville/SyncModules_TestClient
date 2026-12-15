@@ -46,7 +46,10 @@ function atTime ( now, fn ) {
 /**
  * @typedef {Object} ScenarioStep
  * @property {string} name
- * @property {( module: Object, registry: ModulesRegistry ) => void} run - performs one synced change
+ * @property {string} call - module method performing one synced change
+ * @property {Array} args - method arguments, JSON only. "<uuid:n>" strings stand for the n-th random UUID the
+ * scenario sent ( same tokens as normalize )
+ * @property {number} [now] - Date.now( ) value pinned while the step runs ( ms )
  */
 
 /**
@@ -60,156 +63,156 @@ function atTime ( now, fn ) {
 /** @type {Scenario[]} */
 export const scenarios = [
 	{ type: "ModuleCore", steps: [
-		{ name: "setLabel", run: ( m ) => m.setLabel( "core label", true ) },
+		{ name: "setLabel", call: "setLabel", args: [ "core label", true ] },
 	] },
 	{ type: "ScalarModule", steps: [
-		{ name: "updateValue", run: ( m ) => m.updateValue( 3.5, true ) },
-		{ name: "setLabel", run: ( m ) => m.setLabel( "scalar label", true ) },
+		{ name: "updateValue", call: "updateValue", args: [ 3.5, true ] },
+		{ name: "setLabel", call: "setLabel", args: [ "scalar label", true ] },
 	] },
 	{ type: "Vector3Module", steps: [
-		{ name: "updateVector", run: ( m ) => m.updateVector( [ 1, 2, 3 ], true ) },
+		{ name: "updateVector", call: "updateVector", args: [ [ 1, 2, 3 ], true ] },
 	] },
 	{ type: "TextModule", steps: [
-		{ name: "updateText", run: ( m ) => m.updateText( "hello", true ) },
+		{ name: "updateText", call: "updateText", args: [ "hello", true ] },
 	] },
 	{ type: "TriggerModule", steps: [
-		{ name: "trigger", run: ( m ) => m.trigger( true ) },
+		{ name: "trigger", call: "trigger", args: [ true ] },
 	] },
 	{ type: "SwitchModule", steps: [
-		{ name: "toggle", run: ( m ) => m.toggle( true, true ) },
+		{ name: "toggle", call: "toggle", args: [ true, true ] },
 	] },
 	{ type: "TransformModule", steps: [
-		{ name: "updateTransform", run: ( m ) => m.updateTransform( {
+		{ name: "updateTransform", call: "updateTransform", args: [ {
 			translation: [ 1, 2, 3 ], rotation: [ 0, 0, 0.5, 0.5 ], scale: [ 2, 2, 2 ],
-		}, true ) },
+		}, true ] },
 	] },
 	{ type: "CameraModule", steps: [
-		{ name: "updateTransform", run: ( m ) => m.updateTransform( { translation: [ 0, 1, 5 ] }, true ) },
-		{ name: "updateCamera", run: ( m ) => m.updateCamera( { fov: 60, aspect: 1.5, near: 0.5, far: 100 }, true ) },
+		{ name: "updateTransform", call: "updateTransform", args: [ { translation: [ 0, 1, 5 ] }, true ] },
+		{ name: "updateCamera", call: "updateCamera", args: [ { fov: 60, aspect: 1.5, near: 0.5, far: 100 }, true ] },
 	] },
 	{ type: "TextLogModule", steps: [
-		{ name: "addText first", run: ( m ) => m.addText( "first", true ) },
-		{ name: "addText second", run: ( m ) => m.addText( "second", true ) },
-		{ name: "updateText", run: ( m ) => m.updateText( { UUID: m.textLogs[ 0 ].UUID, text: "first edited" }, true ) },
-		{ name: "removeText", run: ( m ) => m.removeText( { UUID: m.textLogs[ 1 ].UUID }, true ) },
-		{ name: "addText third", run: ( m ) => m.addText( "third", true ) },
+		{ name: "addText first", call: "addText", args: [ "first", true ] },
+		{ name: "addText second", call: "addText", args: [ "second", true ] },
+		{ name: "updateText", call: "updateText", args: [ { UUID: "<uuid:0>", text: "first edited" }, true ] },
+		{ name: "removeText", call: "removeText", args: [ { UUID: "<uuid:2>" }, true ] },
+		{ name: "addText third", call: "addText", args: [ "third", true ] },
 	] },
 	{ type: "TextLogModule", name: "TextLogModule clear", steps: [
-		{ name: "addText", run: ( m ) => m.addText( "cleared", true ) },
-		{ name: "clear", run: ( m ) => m.clear( true ) },
+		{ name: "addText", call: "addText", args: [ "cleared", true ] },
+		{ name: "clear", call: "clear", args: [ true ] },
 	] },
 	{ type: "LineModule", steps: [
-		{ name: "updateLine", run: ( m ) => m.updateLine( { origin: [ 1, 2, 3 ], end: [ 4, 5, 6 ] }, true ) },
+		{ name: "updateLine", call: "updateLine", args: [ { origin: [ 1, 2, 3 ], end: [ 4, 5, 6 ] }, true ] },
 	] },
 	{ type: "AmbientLightModule", steps: [
-		{ name: "setColor", run: ( m ) => m.setColor( [ 0.5, 0.25, 1 ], true ) },
-		{ name: "setIntensity", run: ( m ) => m.setIntensity( 2, true ) },
+		{ name: "setColor", call: "setColor", args: [ [ 0.5, 0.25, 1 ], true ] },
+		{ name: "setIntensity", call: "setIntensity", args: [ 2, true ] },
 	] },
 	{ type: "PointLightModule", steps: [
-		{ name: "updateTransform", run: ( m ) => m.updateTransform( { translation: [ 1, 1, 1 ] }, true ) },
-		{ name: "setColor", run: ( m ) => m.setColor( [ 1, 0.5, 0 ], true ) },
-		{ name: "setIntensity", run: ( m ) => m.setIntensity( 3, true ) },
-		{ name: "setDistance", run: ( m ) => m.setDistance( 10, true ) },
-		{ name: "setDecay", run: ( m ) => m.setDecay( 1, true ) },
+		{ name: "updateTransform", call: "updateTransform", args: [ { translation: [ 1, 1, 1 ] }, true ] },
+		{ name: "setColor", call: "setColor", args: [ [ 1, 0.5, 0 ], true ] },
+		{ name: "setIntensity", call: "setIntensity", args: [ 3, true ] },
+		{ name: "setDistance", call: "setDistance", args: [ 10, true ] },
+		{ name: "setDecay", call: "setDecay", args: [ 1, true ] },
 	] },
 	{ type: "SpotLightModule", steps: [
-		{ name: "setDistance", run: ( m ) => m.setDistance( 20, true ) },
-		{ name: "setPenumbra", run: ( m ) => m.setPenumbra( 0.5, true ) },
-		{ name: "setAngle", run: ( m ) => m.setAngle( 0.25, true ) },
+		{ name: "setDistance", call: "setDistance", args: [ 20, true ] },
+		{ name: "setPenumbra", call: "setPenumbra", args: [ 0.5, true ] },
+		{ name: "setAngle", call: "setAngle", args: [ 0.25, true ] },
 	] },
 	{ type: "DirectionalLightModule", steps: [
-		{ name: "setTarget", run: ( m ) => m.setTarget( [ 1, 0, 0 ], true ) },
-		{ name: "setIntensity", run: ( m ) => m.setIntensity( 0.5, true ) },
+		{ name: "setTarget", call: "setTarget", args: [ [ 1, 0, 0 ], true ] },
+		{ name: "setIntensity", call: "setIntensity", args: [ 0.5, true ] },
 	] },
 	{ type: "ObjectModule", extraModules: [ { type: "ObjectModule", UUID: fixedUUID( 900 ) } ], steps: [
-		{ name: "updateTransform", run: ( m ) => m.updateTransform( { translation: [ 0, 2, 0 ] }, true ) },
-		{ name: "addChildren", run: ( m ) => m.addChildren( [ fixedUUID( 900 ) ], true ) },
-		{ name: "removeChildren", run: ( m ) => m.removeChildren( [ fixedUUID( 900 ) ], true ) },
-		{ name: "addChildren again", run: ( m ) => m.addChildren( [ fixedUUID( 900 ) ], true ) },
+		{ name: "updateTransform", call: "updateTransform", args: [ { translation: [ 0, 2, 0 ] }, true ] },
+		{ name: "addChildren", call: "addChildren", args: [ [ fixedUUID( 900 ) ], true ] },
+		{ name: "removeChildren", call: "removeChildren", args: [ [ fixedUUID( 900 ) ], true ] },
+		{ name: "addChildren again", call: "addChildren", args: [ [ fixedUUID( 900 ) ], true ] },
 	] },
 	{ type: "OPrimitiveModule", steps: [
-		{ name: "setPrimitive", run: ( m ) => m.setPrimitive( "Cube", true ) },
-		{ name: "setColor", run: ( m ) => m.setColor( [ 1, 0, 0, 1 ], true ) },
+		{ name: "setPrimitive", call: "setPrimitive", args: [ "Cube", true ] },
+		{ name: "setColor", call: "setColor", args: [ [ 1, 0, 0, 1 ], true ] },
 	] },
 	{ type: "MeshModule", steps: [
-		{ name: "setData", run: ( m ) => m.setData( { positions: [ 0, 0, 0, 1, 0, 0, 0, 1, 0 ], indices: [ 0, 1, 2 ] }, true ) },
+		{ name: "setData", call: "setData", args: [ { positions: [ 0, 0, 0, 1, 0, 0, 0, 1, 0 ], indices: [ 0, 1, 2 ] }, true ] },
 	] },
 	{ type: "DisplaysModule", extraModules: [ { type: "OCameraModule", UUID: fixedUUID( 902 ) } ], steps: [
-		{ name: "setId", run: ( m ) => m.setId( "display", true ) },
-		{ name: "setGeometries", run: ( m ) => m.setGeometries( [
+		{ name: "setId", call: "setId", args: [ "display", true ] },
+		{ name: "setGeometries", call: "setGeometries", args: [ [
 			{ label: "display", corners: [ [ 0, 0, 0 ], [ 1, 0, 0 ], [ 0, 1, 0 ], [ 1, 1, 0 ] ] },
-		], true ) },
-		{ name: "setEye", run: ( m ) => m.setEye( [ 0.5, 0.5, 1 ], true ) },
-		{ name: "attachCamera", run: ( m ) => m.attachCamera( 0, fixedUUID( 902 ), true ) },
-		{ name: "detachCamera", run: ( m ) => m.detachCamera( 0, true ) },
+		], true ] },
+		{ name: "setEye", call: "setEye", args: [ [ 0.5, 0.5, 1 ], true ] },
+		{ name: "attachCamera", call: "attachCamera", args: [ 0, fixedUUID( 902 ), true ] },
+		{ name: "detachCamera", call: "detachCamera", args: [ 0, true ] },
 	] },
 	{ type: "OCameraModule", steps: [
-		{ name: "updateCamera", run: ( m ) => m.updateCamera( { fov: 60, aspect: 2, near: 0.5, far: 100 }, true ) },
-		{ name: "updateMatrix", run: ( m ) => m.updateMatrix( { view: MATRIX, projection: MATRIX }, true ) },
+		{ name: "updateCamera", call: "updateCamera", args: [ { fov: 60, aspect: 2, near: 0.5, far: 100 }, true ] },
+		{ name: "updateMatrix", call: "updateMatrix", args: [ { view: MATRIX, projection: MATRIX }, true ] },
 	] },
 	{ type: "ImageModule", steps: [
-		{ name: "setImage", run: ( m ) => m.setImage( "data:image/png;base64,AAAA", true ) },
+		{ name: "setImage", call: "setImage", args: [ "data:image/png;base64,AAAA", true ] },
 	] },
 	{ type: "Image360Module", steps: [
-		{ name: "setImage", run: ( m ) => m.setImage( "data:image/png;base64,BBBB", true ) },
+		{ name: "setImage", call: "setImage", args: [ "data:image/png;base64,BBBB", true ] },
 	] },
 
 	/// Legacy modules
 	{ type: "FileModule", steps: [
-		{ name: "updateFile", run: ( m ) => m.updateFile( { name: "a.txt", type: "text/plain", data: "abc" }, true ) },
+		{ name: "updateFile", call: "updateFile", args: [ { name: "a.txt", type: "text/plain", data: "abc" }, true ] },
 	] },
 	{ type: "PointsModule", steps: [
-		{ name: "addPoints", run: ( m ) => m.addPoints( [ { UUID: fixedUUID( 910 ), position: [ 1, 2, 3 ] }, { UUID: fixedUUID( 911 ), position: [ 4, 5, 6 ] } ], true ) },
-		{ name: "updatePoints", run: ( m ) => m.updatePoints( [ { UUID: fixedUUID( 910 ), position: [ 7, 8, 9 ] } ], true ) },
-		{ name: "removePoints", run: ( m ) => m.removePoints( [ { UUID: fixedUUID( 911 ) } ], true ) },
+		{ name: "addPoints", call: "addPoints", args: [ [ { UUID: fixedUUID( 910 ), position: [ 1, 2, 3 ] }, { UUID: fixedUUID( 911 ), position: [ 4, 5, 6 ] } ], true ] },
+		{ name: "updatePoints", call: "updatePoints", args: [ [ { UUID: fixedUUID( 910 ), position: [ 7, 8, 9 ] } ], true ] },
+		{ name: "removePoints", call: "removePoints", args: [ [ { UUID: fixedUUID( 911 ) } ], true ] },
 	] },
 	{ type: "PointsModule", name: "PointsModule clear", steps: [
-		{ name: "addPoints", run: ( m ) => m.addPoints( [ { UUID: fixedUUID( 912 ), position: [ 1, 2, 3 ] } ], true ) },
-		{ name: "clear", run: ( m ) => m.clear( true ) },
+		{ name: "addPoints", call: "addPoints", args: [ [ { UUID: fixedUUID( 912 ), position: [ 1, 2, 3 ] } ], true ] },
+		{ name: "clear", call: "clear", args: [ true ] },
 	] },
 	{ type: "BezierCurveModule", steps: [
-		{ name: "addPoints", run: ( m ) => m.addPoints( [ { UUID: fixedUUID( 920 ), position: [ 0, 0, 0 ] }, { UUID: fixedUUID( 921 ), position: [ 1, 1, 0 ] } ], true ) },
+		{ name: "addPoints", call: "addPoints", args: [ [ { UUID: fixedUUID( 920 ), position: [ 0, 0, 0 ] }, { UUID: fixedUUID( 921 ), position: [ 1, 1, 0 ] } ], true ] },
 	] },
 	{ type: "BezierPatchModule", steps: [
-		{ name: "addPoints", run: ( m ) => m.addPoints( [ { UUID: fixedUUID( 930 ), position: [ 0, 0, 0 ] } ], true ) },
+		{ name: "addPoints", call: "addPoints", args: [ [ { UUID: fixedUUID( 930 ), position: [ 0, 0, 0 ] } ], true ] },
 	] },
 	{ type: "PrimitiveModule", steps: [
-		{ name: "updatePrimitive", run: ( m ) => m.updatePrimitive( "Cube", true ) },
-		{ name: "updateColor", run: ( m ) => m.updateColor( [ 0, 1, 0, 1 ], true ) },
+		{ name: "updatePrimitive", call: "updatePrimitive", args: [ "Cube", true ] },
+		{ name: "updateColor", call: "updateColor", args: [ [ 0, 1, 0, 1 ], true ] },
 	] },
 	{ type: "SkeletonModule", steps: [
-		{ name: "setBones", run: ( m ) => m.setBones( [ { UUID: fixedUUID( 940 ), parent: REGISTRY_UUID }, { UUID: fixedUUID( 941 ), parent: fixedUUID( 940 ) } ], true ) },
-		{ name: "setTransforms", run: ( m ) => m.setTransforms( [ { UUID: fixedUUID( 941 ), transform: { translation: [ 1, 0, 0 ] } } ], true ) },
+		{ name: "setBones", call: "setBones", args: [ [ { UUID: fixedUUID( 940 ), parent: REGISTRY_UUID }, { UUID: fixedUUID( 941 ), parent: fixedUUID( 940 ) } ], true ] },
+		{ name: "setTransforms", call: "setTransforms", args: [ [ { UUID: fixedUUID( 941 ), transform: { translation: [ 1, 0, 0 ] } } ], true ] },
 	] },
 	{ type: "NoteModule", steps: [
-		{ name: "updateText", run: ( m ) => m.updateText( "first line\nsecond line", true ) },
-		{ name: "updateTransform", run: ( m ) => m.updateTransform( { translation: [ 0, 1, 0 ] }, true ) },
+		{ name: "updateText", call: "updateText", args: [ "first line\nsecond line", true ] },
+		{ name: "updateTransform", call: "updateTransform", args: [ { translation: [ 0, 1, 0 ] }, true ] },
 	] },
 	{ type: "PingModule", replies: [ "PONG" ], steps: [
-		{ name: "ping", run: ( m ) => atTime( 1000, ( ) => m.ping( true ) ) },
-		{ name: "pong", run: ( m ) => atTime( 1010, ( ) => m.pong( { pingTime: 1000, pinger: fixedUUID( 970 ) }, true ) ) },
+		{ name: "ping", call: "ping", args: [ true ], now: 1000 },
+		{ name: "pong", call: "pong", args: [ { pingTime: 1000, pinger: fixedUUID( 970 ) }, true ], now: 1010 },
 	] },
 	{ type: "AvatarModule", extraModules: [
 		{ type: "ObjectModule", UUID: fixedUUID( 960 ) },
 		{ type: "ObjectModule", UUID: fixedUUID( 961 ) },
 		{ type: "ObjectModule", UUID: fixedUUID( 962 ) },
 	], steps: [
-		{ name: "setParts", run: ( m ) => m.setParts( { head: fixedUUID( 960 ), left: fixedUUID( 961 ), chest: fixedUUID( 962 ) }, true ) },
-		{ name: "setTracked", run: ( m ) => m.setTracked( { left: true }, true ) },
-		{ name: "updatePose", run: ( m ) => m.updatePose( { head: { translation: [ 0, 1.6, 0 ], rotation: [ 0, 0, 0, 1 ] }, left: null }, true ) },
+		{ name: "setParts", call: "setParts", args: [ { head: fixedUUID( 960 ), left: fixedUUID( 961 ), chest: fixedUUID( 962 ) }, true ] },
+		{ name: "setTracked", call: "setTracked", args: [ { left: true }, true ] },
+		{ name: "updatePose", call: "updatePose", args: [ { head: { translation: [ 0, 1.6, 0 ], rotation: [ 0, 0, 0, 1 ] }, left: null }, true ] },
 	] },
 	{ type: "AudioModule", steps: [
-		{ name: "setData", run: ( m ) => m.setData( { name: "a.ogg", type: "audio/ogg", data: "data:audio/ogg;base64,AAAA", duration: 10 }, true ) },
-		{ name: "setLoop", run: ( m ) => m.setLoop( true, true ) },
-		{ name: "setVolume", run: ( m ) => m.setVolume( 0.5, true ) },
-		{ name: "setPlayback", run: ( m ) => m.setPlayback( { playing: true, offset: 2, startTime: 1000 }, true ) },
-		{ name: "play false", run: ( m ) => atTime( 4000, ( ) => m.play( false, true ) ) },
-		{ name: "play", run: ( m ) => atTime( 5000, ( ) => m.play( true, true ) ) },
-		{ name: "stop", run: ( m ) => m.stop( true ) },
+		{ name: "setData", call: "setData", args: [ { name: "a.ogg", type: "audio/ogg", data: "data:audio/ogg;base64,AAAA", duration: 10 }, true ] },
+		{ name: "setLoop", call: "setLoop", args: [ true, true ] },
+		{ name: "setVolume", call: "setVolume", args: [ 0.5, true ] },
+		{ name: "setPlayback", call: "setPlayback", args: [ { playing: true, offset: 2, startTime: 1000 }, true ] },
+		{ name: "play false", call: "play", args: [ false, true ], now: 4000 },
+		{ name: "play", call: "play", args: [ true, true ], now: 5000 },
+		{ name: "stop", call: "stop", args: [ true ] },
 	] },
 	{ type: "GLTFModule", steps: [
-		{ name: "setNodesMap", run: ( m ) => m.setNodesMap( [ { nodeId: 0, nodeUUID: fixedUUID( 950 ) } ], true ) },
-		{ name: "setLock", run: ( m ) => m.setLock( true, true ) },
+		{ name: "setNodesMap", call: "setNodesMap", args: [ [ { nodeId: 0, nodeUUID: fixedUUID( 950 ) } ], true ] },
+		{ name: "setLock", call: "setLock", args: [ true, true ] },
 	] },
 ];
 
@@ -271,6 +274,44 @@ export function normalize ( payloads, tokens ) {
 }
 
 /**
+ * Replaces "<uuid:n>" tokens in value by the UUIDs they stand for in payloads ( numbered as normalize does ).
+ * @param {*} value - JSON value
+ * @param {Object[]} payloads - payloads sent so far in the scenario
+ * @returns {*} copy of value
+ */
+export function resolveTokens ( value, payloads ) {
+	const tokens = new Map( );
+	normalize( payloads, tokens );
+	const UUIDs = new Map( [ ...tokens ].map( ( [ UUID, token ] ) => [ token, UUID ] ) );
+	const resolve = ( item ) => {
+		if ( typeof item == "string" ) {
+			return UUIDs.get( item ) ?? item;
+		}
+		if ( Array.isArray( item ) ) {
+			return item.map( resolve );
+		}
+		if ( item !== null && typeof item == "object" ) {
+			return Object.fromEntries( Object.entries( item ).map( ( [ key, entry ] ) => [ key, resolve( entry ) ] ) );
+		}
+		return item;
+	};
+	return resolve( value );
+}
+
+/**
+ * Runs one scenario step on a module: calls step.call with step.args, Date.now( ) pinned to step.now if set.
+ * @param {Object} module
+ * @param {ScenarioStep} step
+ * @param {Object[]} [payloads] - payloads sent so far in the scenario, to resolve "<uuid:n>" tokens
+ * @returns {*} method result
+ */
+export function runStep ( module, step, payloads = [ ] ) {
+	const args = resolveTokens( step.args, payloads );
+	const call = ( ) => module[ step.call ]( ...args );
+	return step.now === undefined ? call( ) : atTime( step.now, call );
+}
+
+/**
  * @typedef {Object} RecordedStep
  * @property {string} step
  * @property {Object[]} payloads - normalized
@@ -285,6 +326,7 @@ export function normalize ( payloads, tokens ) {
  */
 export function recordScenario ( scenario ) {
 	let outputs = [ ];
+	const sent = [ ];
 	const registry = new ModulesRegistry( ( payload ) => outputs.push( payload ) );
 	const tokens = new Map( );
 	const UUID = scenarioModuleUUID( scenario );
@@ -305,6 +347,7 @@ export function recordScenario ( scenario ) {
 		} catch ( e ) {
 			error = `${ e?.name }: ${ e?.message }`;
 		}
+		sent.push( ...outputs );
 		const entry = { step, payloads: normalize( outputs, tokens ) };
 		if ( error ) {
 			entry.error = error;
@@ -315,7 +358,7 @@ export function recordScenario ( scenario ) {
 	let module;
 	record( "add", ( ) => { module = registry.addModule( scenario.type, UUID, true ); } );
 	for ( const step of scenario.steps ) {
-		record( step.name, ( ) => step.run( module, registry ) );
+		record( step.name, ( ) => runStep( module, step, sent ) );
 	}
 	record( "state", ( ) => module.outputState( ) );
 	record( "remove", ( ) => registry.removeModule( UUID, true ) );
@@ -333,4 +376,124 @@ export function recordAll ( ) {
 		fixtures[ scenarioName( scenario ) ] = recordScenario( scenario );
 	}
 	return fixtures;
+}
+
+/**
+ * JSON copy of a module state, random UUIDs replaced by the scenario tokens. Uses a copy of tokens, so a UUID
+ * only found in the state does not shift the numbering of later payloads.
+ * @param {Object} module
+ * @param {Map<string, string>} tokens
+ * @returns {Object}
+ */
+function stateOf ( module, tokens ) {
+	const [ state ] = normalize( [ module.getState( ) ], new Map( tokens ) );
+	return state;
+}
+
+/** Date.now( ) value pinned while a receiver applies payloads ( ms ), so its replies are deterministic */
+export const RECEIVER_NOW = 2000;
+
+/**
+ * Fresh registry with the scenario extra modules, standing for a receiving peer.
+ * @param {Scenario} scenario
+ * @returns {{ registry: ModulesRegistry, outputs: Object[] }}
+ */
+function createReceiver ( scenario ) {
+	const outputs = [ ];
+	const registry = new ModulesRegistry( ( payload ) => outputs.push( payload ) );
+	for ( const { type, UUID } of scenario.extraModules ?? [ ] ) {
+		registry.addModule( type, UUID );
+	}
+	return { registry, outputs };
+}
+
+/**
+ * Feeds payloads to the modules of a registry ( Date.now( ) pinned to RECEIVER_NOW ), then returns the receiver module state and what it sent back.
+ * @param {Scenario} scenario
+ * @param {Object[]} payloads - raw ( not normalized ) payloads
+ * @param {Map<string, string>} tokens
+ * @returns {{ state: Object, sends: Object[] }}
+ */
+function receive ( scenario, payloads, tokens ) {
+	const { registry, outputs } = createReceiver( scenario );
+	atTime( RECEIVER_NOW, ( ) => {
+		for ( const payload of payloads ) {
+			registry.getModule( payload.moduleUUID )?.input( structuredClone( payload ) );
+		}
+	} );
+	const module = registry.getModule( scenarioModuleUUID( scenario ) );
+	return { state: stateOf( module, tokens ), sends: normalize( outputs, new Map( tokens ) ) };
+}
+
+/**
+ * @typedef {Object} ProtocolFixture - language neutral fixture, see Protocol/SPEC.md
+ * @property {string} name
+ * @property {string} type
+ * @property {string} moduleUUID
+ * @property {Array<{ type: string, UUID: string }>} extraModules
+ * @property {string[]} replies
+ * @property {number} receiverNow - Date.now( ) pinned on receivers
+ * @property {{ payloads: Object[] }} add
+ * @property {Array<{ name: string, call: string, args: Array, now?: number, payloads: Object[], state: Object }>} steps
+ * @property {{ payloads: Object[] }} state - outputState( ) payload ( late join )
+ * @property {{ payloads: Object[] }} remove
+ * @property {{ state: Object, sends: Object[] }} receiver - receiver after every step payload
+ * @property {{ state: Object, sends: Object[] }} lateJoin - receiver after ADD_MODULE then SET_STATE
+ */
+
+/**
+ * Runs a scenario like recordScenario, and also records the sender state after each step and what a receiver
+ * ends with ( after the commands, and after a late join ).
+ * @param {Scenario} scenario
+ * @returns {ProtocolFixture}
+ */
+export function recordProtocol ( scenario ) {
+	let outputs = [ ];
+	const sent = [ ];
+	const registry = new ModulesRegistry( ( payload ) => outputs.push( payload ) );
+	const tokens = new Map( );
+	const UUID = scenarioModuleUUID( scenario );
+
+	for ( const { type, UUID: extraUUID } of scenario.extraModules ?? [ ] ) {
+		registry.addModule( type, extraUUID );
+	}
+
+	const run = ( fn ) => {
+		outputs = [ ];
+		const extra = fn( );
+		if ( extra ) {
+			outputs.push( extra );
+		}
+		sent.push( ...outputs );
+		return { raw: outputs, payloads: normalize( outputs, tokens ) };
+	};
+
+	let module;
+	const add = run( ( ) => { module = registry.addModule( scenario.type, UUID, true ); } );
+	const steps = scenario.steps.map( ( step ) => {
+		const { payloads } = run( ( ) => runStep( module, step, sent ) );
+		const entry = { name: step.name, call: step.call, args: JSON.parse( JSON.stringify( step.args ) ) };
+		if ( step.now !== undefined ) {
+			entry.now = step.now;
+		}
+		return { ...entry, payloads, state: stateOf( module, tokens ) };
+	} );
+	const commands = [ ...sent ];
+	const state = run( ( ) => module.outputState( ) );
+	const remove = run( ( ) => registry.removeModule( UUID, true ) );
+
+	return {
+		name: scenarioName( scenario ),
+		type: scenario.type,
+		moduleUUID: UUID,
+		extraModules: scenario.extraModules ?? [ ],
+		replies: scenario.replies ?? [ ],
+		receiverNow: RECEIVER_NOW,
+		add: { payloads: add.payloads },
+		steps,
+		state: { payloads: state.payloads },
+		remove: { payloads: remove.payloads },
+		receiver: receive( scenario, commands, tokens ),
+		lateJoin: receive( scenario, [ ...add.raw, ...state.raw ], tokens ),
+	};
 }

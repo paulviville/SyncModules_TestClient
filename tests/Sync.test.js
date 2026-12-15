@@ -1,6 +1,6 @@
 import Assert from "../Assert.js";
 import { withNetwork } from "../Network.js";
-import { scenarios, scenarioName, scenarioModuleUUID } from "../WireScenarios.js";
+import { scenarios, scenarioName, scenarioModuleUUID, runStep } from "../WireScenarios.js";
 
 /**
  * End-to-end sync of every wire scenario, through the in-memory server or a live one:
@@ -30,7 +30,7 @@ export default function ( { describe, it } ) {
 					await network.flush( );
 
 					for ( const step of scenario.steps ) {
-						step.run( module, peer0.registry );
+						runStep( module, step, peer0.sent );
 						await network.flush( );
 					}
 

@@ -1,7 +1,7 @@
 import Assert from "../Assert.js";
 import { withNetwork } from "../Network.js";
 import { createRegistry, createModule, moduleTypes, inputCommand, json, captureConsole } from "../TestUtils.js";
-import { scenarios, scenarioName, scenarioModuleUUID } from "../WireScenarios.js";
+import { scenarios, scenarioName, scenarioModuleUUID, runStep } from "../WireScenarios.js";
 
 /**
  * Regression tests for module bugs ( Phase 1 plan, §1 ).
@@ -56,7 +56,7 @@ export default function ( { describe, it } ) {
 					module.setOnChange( module.commands.any, ( data, change ) => changes.push( { change, data: json( data ) } ) );
 
 					for ( const step of scenario.steps ) {
-						step.run( module, registry );
+						runStep( module, step, outputs );
 					}
 
 					for ( const payload of outputs.filter( payload => payload.moduleUUID == module.UUID ) ) {
