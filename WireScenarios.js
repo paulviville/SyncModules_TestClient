@@ -222,6 +222,44 @@ export const scenarios = [
 		{ name: "setNodesMap", call: "setNodesMap", args: [ [ { nodeId: 0, nodeUUID: fixedUUID( 950 ) } ], true ] },
 		{ name: "setLock", call: "setLock", args: [ true, true ] },
 	] },
+	{ type: "BooleanModule", steps: [
+		{ name: "setValue", call: "setValue", args: [ true, true ] },
+	] },
+	{ type: "ColorModule", steps: [
+		{ name: "setColor", call: "setColor", args: [ [ 1, 0, 0.5, 1 ], true ] },
+		{ name: "setColor partial", call: "setColor", args: [ [ 0.25, 0.5 ], true ] },
+	] },
+	{ type: "MenuModule", steps: [
+		{ name: "attachModules", call: "attachModules", args: [ [ fixedUUID( 1000 ), fixedUUID( 1001 ) ], true ] },
+		{ name: "attachModules duplicates", call: "attachModules", args: [ [ fixedUUID( 1001 ), fixedUUID( 1002 ), fixedUUID( 1002 ) ], true ] },
+		{ name: "detachModules", call: "detachModules", args: [ [ fixedUUID( 1000 ), fixedUUID( 1003 ) ], true ] },
+	] },
+	{ type: "ToggleModule", steps: [
+		{ name: "setValue", call: "setValue", args: [ true, true ] },
+	] },
+	{ type: "ButtonModule", steps: [
+		{ name: "trigger", call: "trigger", args: [ true ] },
+	] },
+	{ type: "TextInputModule", steps: [
+		{ name: "updateText", call: "updateText", args: [ "input", true ] },
+	] },
+	{ type: "LabelModule", steps: [
+		{ name: "updateText", call: "updateText", args: [ "label", true ] },
+	] },
+	{ type: "ColorPickerModule", steps: [
+		{ name: "setColor", call: "setColor", args: [ [ 0, 1, 0, 1 ], true ] },
+	] },
+	{ type: "SliderModule", steps: [
+		{ name: "setRange", call: "setRange", args: [ { min: -1, max: 10, step: 0.5 }, true ] },
+		{ name: "setRange partial", call: "setRange", args: [ { max: 20 }, true ] },
+		{ name: "updateValue", call: "updateValue", args: [ 4.5, true ] },
+	] },
+	{ type: "SelectorModule", steps: [
+		{ name: "addText first", call: "addText", args: [ "first", true ] },
+		{ name: "addText second", call: "addText", args: [ "second", true ] },
+		{ name: "select", call: "select", args: [ "<uuid:2>", true ] },
+		{ name: "select null", call: "select", args: [ null, true ] },
+	] },
 ];
 
 /**

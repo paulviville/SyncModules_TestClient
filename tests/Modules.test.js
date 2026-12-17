@@ -756,6 +756,101 @@ export default function ( { describe, it } ) {
 			}, memory );
 		} );
 
+		describe( "Menu modules", ( ) => {
+			const sent = ( outputs ) => outputs.map( ( { command, data } ) => ( { command, data: json( data ) } ) );
+
+			it( "BooleanModule and ToggleModule: setValue coerces, round trip", ( ) => {
+				for ( const type of [ "BooleanModule", "ToggleModule" ] ) {
+					const { module, outputs } = createModule( type );
+					Assert.equal( module.value, false );
+					module.setValue( 1, true );
+					Assert.equal( module.value, true );
+					Assert.deepEqual( sent( outputs ), [ { command: "SET_VALUE", data: { value: true } } ] );
+					const { module: copy } = createModule( type );
+					copy.setState( json( module.getState( ) ) );
+					Assert.equal( copy.value, true );
+				}
+			}, memory );
+
+			it( "ColorModule and ColorPickerModule: missing components are 0, getter is a copy", ( ) => {
+				for ( const type of [ "ColorModule", "ColorPickerModule" ] ) {
+					const { module, outputs } = createModule( type );
+					Assert.deepEqual( module.color, [ 1, 1, 1, 1 ] );
+					module.setColor( [ 0.5 ], true );
+					Assert.deepEqual( module.color, [ 0.5, 0, 0, 0 ] );
+					module.color[ 0 ] = 9;
+					Assert.equal( module.color[ 0 ], 0.5 );
+					Assert.deepEqual( sent( outputs ), [ { command: "SET_COLOR", data: { color: [ 0.5, 0, 0, 0 ] } } ] );
+					const { module: copy } = createModule( type );
+					copy.setState( json( module.getState( ) ) );
+					Assert.deepEqual( copy.color, [ 0.5, 0, 0, 0 ] );
+				}
+			}, memory );
+
+			it( "MenuModule: attach ignores duplicates and itself, detach ignores unknown", ( ) => {
+				const { module, outputs } = createModule( "MenuModule" );
+				const [ a, b, c ] = [ crypto.randomUUID( ), crypto.randomUUID( ), crypto.randomUUID( ) ];
+				module.attachModules( [ a, b, a, module.UUID ], true );
+				module.attachModules( [ b ], true );
+				module.detachModules( [ c ], true );
+				module.detachModules( [ a ], true );
+				Assert.deepEqual( module.modules, [ b ] );
+				Assert.deepEqual( sent( outputs ), [
+					{ command: "ATTACH_MODULES", data: { UUIDs: [ a, b ] } },
+					{ command: "DETACH_MODULES", data: { UUIDs: [ a ] } },
+				] );
+			}, memory );
+
+			it( "MenuModule: setState replaces the list, received commands are not echoed", ( ) => {
+				const { module, outputs } = createModule( "MenuModule" );
+				const [ a, b, c ] = [ crypto.randomUUID( ), crypto.randomUUID( ), crypto.randomUUID( ) ];
+				module.attachModules( [ a, b ] );
+				module.setState( { modules: [ c, a ] } );
+				Assert.deepEqual( module.modules, [ c, a ] );
+				inputCommand( module, module.commands.attachModules, { UUIDs: [ b ] } );
+				inputCommand( module, module.commands.detachModules, { UUIDs: [ c ] } );
+				Assert.deepEqual( module.modules, [ a, b ] );
+				Assert.deepEqual( outputs, [ ], "echoed" );
+			}, memory );
+
+			it( "SliderModule: partial range keeps fields, value is not clamped", ( ) => {
+				const { module, outputs } = createModule( "SliderModule" );
+				Assert.deepEqual( [ module.min, module.max, module.step ], [ 0, 1, 0 ] );
+				module.setRange( { max: 10 }, true );
+				module.updateValue( 20, true );
+				Assert.deepEqual( [ module.min, module.max, module.step ], [ 0, 10, 0 ] );
+				Assert.equal( module.value, 20 );
+				Assert.deepEqual( sent( outputs )[ 0 ], { command: "SET_RANGE", data: { min: 0, max: 10, step: 0 } } );
+				const { module: copy } = createModule( "SliderModule" );
+				copy.setState( json( module.getState( ) ) );
+				Assert.deepEqual( [ copy.min, copy.max, copy.step, copy.value ], [ 0, 10, 0, 20 ] );
+			}, memory );
+
+			it( "SelectorModule: select is not checked against options, round trip", ( ) => {
+				const { module, outputs } = createModule( "SelectorModule" );
+				Assert.equal( module.selected, null );
+				const option = crypto.randomUUID( );
+				module.select( option, true );
+				Assert.equal( module.selected, option );
+				module.select( undefined );
+				Assert.equal( module.selected, null );
+				Assert.deepEqual( sent( outputs ), [ { command: "SELECT", data: { UUID: option } } ] );
+				module.addText( "a" );
+				module.select( option );
+				const { module: copy } = createModule( "SelectorModule" );
+				copy.setState( json( module.getState( ) ) );
+				Assert.equal( copy.selected, option );
+				Assert.equal( copy.getState( ).textLogs.length, 1 );
+			}, memory );
+
+			it( "typed primitives keep their type", ( ) => {
+				for ( const type of [ "ButtonModule", "TextInputModule", "LabelModule", "ToggleModule", "ColorPickerModule" ] ) {
+					const { module } = createModule( type );
+					Assert.equal( module.constructor.type, type );
+				}
+			}, memory );
+		} );
+
 		describe( "NoteModule", ( ) => {
 			it( "updateText notifies the same data it sends, state round trip", ( ) => {
 				const { module, outputs } = createModule( "NoteModule" );
